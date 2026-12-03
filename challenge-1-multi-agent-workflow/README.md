@@ -2,6 +2,8 @@
 
 A multi-agent system built with Google ADK v2 `Workflow` that turns plain-English smart-home requests into validated, conflict-free **Home Assistant YAML** automations with a human-in-the-loop approval and revision cycle.
 
+![ADK Playground running the Home Assistant multi-agent workflow](docs/playground-demo.png)
+
 ## Workflow Architecture
 
 Shared Pydantic session state (`HomeAutomationState`) is passed across every node:
