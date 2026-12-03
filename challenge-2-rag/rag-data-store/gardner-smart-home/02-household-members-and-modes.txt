@@ -1,0 +1,15 @@
+Document 02: Household Members, Notifications, and Home Modes
+
+Household Members (Home Assistant Person Entities):
+- person.sam (Sam): Primary home administrator. Receives system health alerts, security alerts, leak alerts, and automation notifications via notify.mobile_app_sam (Home Assistant Companion App on iPhone).
+- person.lauren (Lauren): Household resident. Receives security, leak, laundry completion, and garage-left-open notifications via notify.mobile_app_lauren (Home Assistant Companion App on iPhone).
+
+Presence Detection Policy:
+- Home/Away automations (such as arming alarm_control_panel.home or setting away thermostat setbacks) MUST check that BOTH person.sam and person.lauren are away (zone.home count == 0) before executing.
+- Never turn off interior lights or arm the alarm when either Sam or Lauren is still home.
+
+System Mode Helpers (input_boolean):
+- input_boolean.guest_mode ("Guest Mode"): Enabled when overnight guests are staying in the Guest Bedroom. Keeps light.living_room, light.hallway, and light.guest_bedroom available, pauses automatic arming of alarm_control_panel.home, and disables away-mode thermostat setbacks.
+- input_boolean.vacation_mode ("Vacation Mode"): Enabled when both Sam and Lauren are traveling for more than 24 hours. Pauses Morning Warmup, enables randomized evening lighting simulation, sets climate.main_thermostat to Eco (60F heat / 80F cool), and puts valve.main_water_shutoff in Away sensitivity mode.
+- input_boolean.movie_mode ("Movie Mode"): Dims light.living_room to 10%, turns off light.living_room_lamp, closes cover.living_room_blinds, and mutes non-critical announcements on media_player.kitchen_speaker.
+- input_boolean.quiet_hours ("Quiet Hours"): Active automatically from 22:00 to 07:00. Suppresses non-emergency TTS announcements and limits motion-triggered hallway lights to 20% brightness.

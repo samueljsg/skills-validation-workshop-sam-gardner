@@ -1,0 +1,20 @@
+Document 21: Home Network, Wi-Fi SSIDs, and Static IP Map
+
+Keep-It-Simple Home Network Overview:
+- Router / Gateway: UniFi Dream Router / Gateway (192.168.1.1) in the basement utility area, connected to fiber internet (1 Gbps symmetrical) and an 8-port PoE switch feeding the Reolink cameras and wireless access points.
+- Wireless Access Points: Two ceiling-mounted Wi-Fi 6 APs (1st Floor Hallway and 2nd Floor Hallway) providing full indoor and patio/driveway coverage.
+
+Wi-Fi Networks (SSIDs):
+- GardnerHome (5 GHz + 6 GHz): Main Wi-Fi for Sam and Lauren's phones, laptops, TV, and tablets.
+- GardnerIoT (2.4 GHz only): Dedicated 2.4 GHz network for smart-home Wi-Fi devices (ratgdo, Mitsubishi mini-split adapter, Kasa outdoor plug, Enphase Gateway, Rachio 3, Roborock, Moen Flo) to prevent 5 GHz band-steering disconnects.
+- GardnerGuest (2.4 + 5 GHz, client isolation enabled): Guest Wi-Fi for visitors. Guests can access the internet but cannot reach Home Assistant, cameras, or the Synology NAS.
+
+Static IP Reservations (Key Smart-Home Devices):
+- 192.168.1.1 — Main Router / Gateway
+- 192.168.1.20 — Home Assistant OS (Beelink EQ12)
+- 192.168.1.21 — Lutron Smart Bridge Pro
+- 192.168.1.30 — Synology DS224+ NAS (Backups + Reolink 14-day NVR storage)
+- 192.168.1.45 — ratgdo v2.5i Garage Door Controller (ESPHome)
+- 192.168.1.46 — Mitsubishi Office Mini-Split ESPHome Adapter
+- 192.168.1.48 — Enphase IQ Solar Gateway
+- 192.168.1.49 — Tesla Wall Connector Gen 3

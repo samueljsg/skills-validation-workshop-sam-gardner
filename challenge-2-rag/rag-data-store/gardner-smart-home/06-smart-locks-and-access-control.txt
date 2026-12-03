@@ -1,0 +1,22 @@
+Document 06: Smart Locks and Access Control
+
+All exterior entry doors use smart deadbolts integrated locally into Home Assistant. Auto-unlocking doors based purely on phone GPS geofencing is strictly prohibited by household security policy to prevent false unlocks.
+
+Smart Lock Entities:
+- lock.front_door ("Front Door Smart Lock", Area: Entryway)
+  - Hardware: Schlage Encode Plus (Satin Nickel), connected via Matter over Thread (Apple Home Key enabled for Sam and Lauren).
+  - Batteries: 4x AA alkaline batteries (expected life ~6-8 months; Home Assistant alerts Sam at <= 20% battery).
+  - Auto-Lock Rule: Automatically locks after 10 minutes if binary_sensor.front_door_contact is closed. Never auto-locks while the door contact sensor reports open (to prevent deadbolt jams).
+- lock.back_door ("Back Door Smart Lock", Area: Backyard Patio)
+  - Hardware: Yale Assure Lock 2 Key-Free Touchscreen (Z-Wave 800 module via Z-Wave JS UI).
+  - Batteries: 4x AA alkaline batteries.
+  - Auto-Lock Rule: Locked automatically every night at 22:00 ("Bedtime Lockup") if binary_sensor.back_door_contact is closed.
+- lock.garage_entry_door ("Garage-to-Mudroom Smart Lock", Area: Mudroom)
+  - Hardware: Yale Assure Lock 2 (Z-Wave 800 module).
+  - Auto-Lock Rule: Locks automatically 5 minutes after binary_sensor.garage_entry_contact closes, and always locks during Bedtime Lockup and Away mode.
+
+PIN Code Policy:
+- Slot 1: Sam's personal 6-digit code.
+- Slot 2: Lauren's personal 6-digit code.
+- Slot 3: Guest PIN (enabled only when input_boolean.guest_mode is on; rotated after each guest visit).
+- Slot 4: Contractor/Service PIN (temporary, time-restricted 08:00-17:00 weekdays, disabled immediately after service visits).

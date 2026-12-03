@@ -1,0 +1,19 @@
+Document 08: Motorized Blinds and Smart Shades
+
+Motorized window coverings provide solar heat-gain control in summer, privacy at dusk, and automated morning wake-up routines.
+
+Cover Entities:
+- cover.living_room_blinds ("Living Room Motorized Blinds", Area: Living Room)
+  - Hardware: Lutron Serena Smart Cellular Shades (3 grouped windows facing west, linked via Lutron Smart Bridge Pro).
+  - Power: Internal D-cell alkaline battery pack (8x D batteries per shade; ~3-year battery life, last replaced January 2026).
+  - Schedule & Rules:
+    - Opens to 100% at 07:30 on weekdays (08:30 on weekends) unless input_boolean.vacation_mode is on.
+    - Closes to 30% at 15:00 in summer (June-September) when outdoor temperature exceeds 85F to reduce afternoon western sun heat gain.
+    - Closes to 0% 15 minutes after sunset, or immediately when input_boolean.movie_mode is turned on.
+- cover.primary_bedroom_shades ("Primary Bedroom Blackout Shades", Area: Primary Bedroom)
+  - Hardware: Lutron Serena Blackout Roller Shades (2 east-facing windows).
+  - Power: Internal D-cell battery packs (last replaced January 2026).
+  - Schedule & Rules:
+    - Closes automatically at 21:30 every evening.
+    - Opens slowly to 75% at 07:00 on weekdays (paused on weekends and whenever input_boolean.vacation_mode is on).
+    - Can also be raised/lowered from the Lutron Pico shade remotes next to the bed.

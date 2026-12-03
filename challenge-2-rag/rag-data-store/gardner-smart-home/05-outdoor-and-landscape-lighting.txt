@@ -1,0 +1,23 @@
+Document 05: Outdoor and Landscape Lighting
+
+All exterior lighting is automated around solar elevation (sunset/sunrise) and security motion events. Outdoor circuits are protected by GFCI breakers (#11 and #12).
+
+Outdoor Light Entities:
+- light.front_porch ("Front Porch Light", Area: Exterior - Front Porch)
+  - Hardware: Lutron Caseta Claro Smart Switch controlling the covered front porch lantern (2700K LED bulb).
+  - Schedule: Turns on automatically 15 minutes before sunset; turns off at 23:00 (stays on until sunrise if input_boolean.guest_mode is on or a delivery/visitor is expected).
+- light.garage_coach_lights ("Garage Exterior Coach Lights", Area: Exterior - Driveway)
+  - Hardware: Lutron Caseta Diva Smart Dimmer controlling two wall-mounted lanterns flanking the 2-car garage door.
+  - Schedule: Turns on at 60% brightness at sunset; dims to 30% at 22:30; turns off at sunrise. Boosts to 100% for 5 minutes when binary_sensor.motion_driveway triggers.
+- light.driveway_floodlight ("Driveway Motion Floodlight", Area: Exterior - Driveway)
+  - Hardware: Zooz ZEN71 Z-Wave Smart Switch paired with dual-head 4000-lumen LED floodlight above the garage gable.
+  - Behavior: Off by default. Turns on at 100% for 5 minutes when binary_sensor.motion_driveway detects a person or vehicle between sunset and sunrise, or when cover.garage_door opens after dark.
+- light.back_patio_string ("Back Patio String Lights", Area: Exterior - Backyard Patio)
+  - Hardware: Kasa KP400 Outdoor Smart Plug (local control via Home Assistant TP-Link integration) powering 48 ft of commercial warm-white Edison string lights.
+  - Behavior: Manual toggle via voice/dashboard or "Patio Evening" scene. Auto-offs at 23:30 so they are never accidentally left on overnight.
+- light.deck_step_lights ("Deck Step & Railing Lights", Area: Exterior - Backyard Patio)
+  - Hardware: Low-voltage 12V DC transformer plugged into an Inovelli Z-Wave outdoor smart plug.
+  - Schedule: Turns on at sunset and turns off at 23:00. Also turns on for 10 minutes whenever lock.back_door is unlocked after dark.
+- light.landscape_pathway ("Front Walkway Landscape Lights", Area: Exterior - Front Yard)
+  - Hardware: 12V landscape transformer controlled by a Zigbee outdoor smart switch (installed on the exterior GFCI outlet near the porch).
+  - Schedule: Turns on at sunset and turns off at 22:30. During Vacation Mode, turns off at a randomized time between 22:15 and 23:15.

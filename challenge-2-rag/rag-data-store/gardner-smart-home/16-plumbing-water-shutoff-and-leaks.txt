@@ -1,0 +1,21 @@
+Document 16: Plumbing, Smart Water Shutoff, and Leak Sensors
+
+Main Water Shutoff Valve:
+- valve.main_water_shutoff ("Main Water Shutoff Valve", Area: Basement)
+  - Hardware: Moen Flo Smart Water Monitor and Shutoff (3/4-inch brass inline valve on the main cold-water supply line in the basement utility room).
+  - Features: Monitors real-time water flow (GPM), pressure (PSI), and runs an automatic nightly micro-leak test at 02:30.
+  - Vacation Mode Rule: When input_boolean.vacation_mode is turned on, Moen Flo switches to Away mode (automatically shuts off water if any flow exceeds 0.1 GPM for 2 minutes).
+
+Water Heater:
+- water_heater.basement_hpwh ("Basement Heat-Pump Water Heater", Area: Basement)
+  - Hardware: Rheem ProTerra 65-gallon Hybrid Heat-Pump Water Heater (Breaker #2/#4, 30A 240V).
+  - Default Operating Mode: Heat Pump Only (highest efficiency; target temperature 125F). Switches to High Demand mode automatically when input_boolean.guest_mode is on so guests never run out of hot water.
+
+Leak Detection Sensors (All Aqara Zigbee Water Leak Sensors, CR2032 battery):
+- binary_sensor.leak_water_heater (Area: Basement — inside the drain pan under water_heater.basement_hpwh).
+- binary_sensor.leak_laundry (Area: Laundry Room — behind the washing machine supply hoses).
+- binary_sensor.leak_kitchen_sink (Area: Kitchen — inside the under-sink cabinet near the dishwasher valve).
+- binary_sensor.leak_primary_bath (Area: Primary Bath — under the double vanity).
+
+CRITICAL WATER LEAK SAFETY AUTOMATION:
+- If ANY of the 4 leak sensors reports "wet" for more than 5 seconds, Home Assistant IMMEDIATELY closes valve.main_water_shutoff, flashes light.kitchen and light.living_room red/bright, and sends a critical bypass-DND alert to both notify.mobile_app_sam and notify.mobile_app_lauren identifying the exact sensor location.

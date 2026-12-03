@@ -1,0 +1,16 @@
+Document 20: Home Assistant Server, Smart Hubs, and Backups
+
+Core Server (Basement Utility Shelf):
+- Host Hardware: Beelink EQ12 Mini PC (Intel N100, 16GB RAM, 500GB NVMe SSD) running Home Assistant OS (HAOS) directly on bare metal (static IP 192.168.1.20).
+- Power Protection: APC Back-UPS 600VA (BN650M1) powers the Home Assistant mini PC, UniFi router, PoE switch, and Lutron Smart Bridge for ~45 minutes during a power outage.
+
+Wireless Protocol Coordinators & Bridges:
+- Zigbee: Sonoff ZBDongle-P USB coordinator on a 6-foot USB 2.0 extension cable (to avoid USB 3.0 RF interference), running Zigbee2MQTT on Zigbee Channel 25 (chosen to stay clear of 2.4 GHz Wi-Fi channels 1 and 6).
+- Z-Wave: Zooz 800 Series ZST39 LR USB stick running Z-Wave JS UI (handles lock.back_door, lock.garage_entry_door, binary_sensor.smoke_detector, light.driveway_floodlight, fan.primary_bath_exhaust, and sensor.washer_power).
+- Lutron Clear Connect: Lutron Smart Bridge Pro (static IP 192.168.1.21) connected via Ethernet for all Caseta switches, dimmers, fan controllers, and Serena shades.
+- Matter / Thread: Apple TV 4K in the Living Room acts as the primary Thread Border Router (handles lock.front_door).
+
+Backup Policy:
+- Automated nightly full Home Assistant backup runs at 03:00.
+- Local retention: 7 most recent backups on the mini PC NVMe.
+- Off-box retention: Automatically copied to Synology DS224+ NAS (192.168.1.30, `/volume1/backups/homeassistant`, 30-day retention) and encrypted copy synced to Google Drive (14-day retention).

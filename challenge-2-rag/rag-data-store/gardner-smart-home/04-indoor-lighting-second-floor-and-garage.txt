@@ -1,0 +1,22 @@
+Document 04: Indoor Lighting — Second Floor and Garage
+
+Second Floor & Garage Light Entities:
+- light.bedroom ("Primary Bedroom Light", Area: Primary Bedroom)
+  - Hardware: Lutron Caseta Diva Smart Dimmer controlling 4 recessed LED cans.
+  - Notes: Linked to Lutron Pico remote mounted on Sam's nightstand and Lauren's nightstand for one-tap bedtime shutdown.
+- light.primary_bath_vanity ("Primary Bath Vanity Light", Area: Primary Bath)
+  - Hardware: Lutron Caseta Diva Smart Dimmer.
+  - Notes: Automatically limits turn-on brightness to 15% during Quiet Hours (22:00 to 07:00) to avoid blinding brightness at night.
+- light.office_desk ("Sam's Office Light", Area: Office)
+  - Hardware: Lutron Caseta Diva Smart Dimmer (overhead fixture) paired with a Zigbee smart plug for the desk bias strip.
+  - Notes: Defaults to 4000K neutral daylight temperature during weekday work hours (08:00 to 17:30).
+- light.guest_bedroom ("Guest Bedroom Light", Area: Guest Bedroom)
+  - Hardware: Lutron Caseta Diva Smart Dimmer.
+  - Notes: Excluded from automatic "All Lights Off" bedtime routines whenever input_boolean.guest_mode is on so guests are never left in the dark.
+- light.garage_overhead ("Garage Overhead Lights", Area: Garage)
+  - Hardware: Lutron Caseta Claro Smart Switch controlling two 4-foot LED shop light fixtures (circuit #9).
+  - Notes: Automatically turns on when cover.garage_door opens or binary_sensor.garage_entry_contact opens, and auto-offs after 15 minutes of no garage activity.
+
+Dimmer Load & Bulb Standards:
+- All Lutron Caseta Diva dimmers require dimmable LED bulbs (minimum 10W load) to prevent flicker at low dim levels.
+- Replacement recessed cans should match 3000K warm-white CRI 90+ (Halo RL56 series).

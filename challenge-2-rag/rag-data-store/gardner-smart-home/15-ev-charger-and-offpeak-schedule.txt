@@ -1,0 +1,15 @@
+Document 15: EV Charger and Off-Peak Charging Schedule
+
+Hardware: Tesla Wall Connector Gen 3 (hardwired inside the attached 2-car garage on the north wall, right of the main panel).
+Electrical Circuit: Dedicated 60A 240V double-pole circuit (Breakers #14 / #16), configured for 48A max continuous charging (~11.5 kW).
+Local Integration: Tesla Wall Connector local HTTP API in Home Assistant (static IP 192.168.1.49).
+
+EV Entities:
+- sensor.ev_charger_power_w ("EV Charger Power", Area: Garage) — Real-time charging wattage (0W idle; up to 11,500W active).
+- switch.ev_charger_enable ("EV Charger Enable", Area: Garage) — Controls whether scheduled charging is permitted.
+
+Charging Rules & Automations:
+- Default Off-Peak Schedule: Charging is enabled automatically between 23:00 and 06:00 to take advantage of the $0.09/kWh utility Off-Peak rate.
+- Peak-Window Lockout: Never charge during the 16:00-20:00 weekday Peak Window ($0.34/kWh) unless Sam or Lauren manually overrides via the Home Assistant dashboard ("Charge Now Override").
+- Excess Solar Mode (Optional): On weekends between 10:00 and 15:00, if sensor.solar_production_w exceeds 5,000W and net export (sensor.grid_import_w < -3,500W) holds for 10 minutes, Home Assistant can enable daytime solar charging at reduced amperage.
+- Reminder Alert: If a vehicle is plugged in after 21:00 and switch.ev_charger_enable is off, Home Assistant confirms scheduled 23:00 start via a silent status notification.

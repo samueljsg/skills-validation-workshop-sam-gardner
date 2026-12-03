@@ -1,0 +1,18 @@
+Document 07: Garage Door Opener and ratgdo Controller
+
+Entity: cover.garage_door ("Garage Door Opener", Area: Garage)
+Opener Hardware: Chamberlain B4505T belt-drive opener (Security+ 2.0) on the main 2-car garage door.
+Smart Controller: ratgdo v2.5i board flashed with ESPHome firmware, connected via local Wi-Fi (static IP 192.168.1.45 on IoT SSID) directly to Home Assistant's native ESPHome API. No MyQ cloud dependency.
+
+CRITICAL SAFETY NOTE:
+- No optical obstruction sensor is installed/wired into the Home Assistant safety verification path for automated unattended closing.
+- Household Safety Policy: Automations MUST NOT silently auto-close cover.garage_door unattended!
+- Instead, if cover.garage_door is left open for 15 minutes after 22:00 (or when both Sam and Lauren leave home), Home Assistant sends an actionable push notification to notify.mobile_app_sam and notify.mobile_app_lauren with a "Close Garage Door" confirmation button and a snapshot from camera.driveway so a human visually verifies the doorway is clear before closing.
+
+Related Garage Entities:
+- light.garage_overhead: Turns on automatically when cover.garage_door opens.
+- light.driveway_floodlight: Turns on for 5 minutes when cover.garage_door opens after sunset.
+- lock.garage_entry_door: Interior door between garage and mudroom.
+
+Troubleshooting Quick Note:
+- If cover.garage_door shows "Unavailable" in Home Assistant, check the ratgdo USB power adapter on the ceiling outlet (breaker #9) and verify 192.168.1.45 responds to ping.

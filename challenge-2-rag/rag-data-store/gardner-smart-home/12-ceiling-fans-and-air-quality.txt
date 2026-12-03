@@ -1,0 +1,18 @@
+Document 12: Ceiling Fans, Bath Exhaust, and Basement Air Quality
+
+Fan Entities:
+- fan.living_room_ceiling ("Living Room Ceiling Fan", Area: Living Room)
+  - Hardware: Lutron Caseta Smart Fan Speed Control (PD-FSQN) controlling a 52-inch DC ceiling fan (4 speeds: 25%, 50%, 75%, 100%).
+  - Rules: Automatically runs at 25% when indoor temp exceeds 73F and someone is in the Living Room. Remember to flip the physical blade direction switch clockwise in winter (updraft) and counter-clockwise in summer (downdraft).
+- fan.primary_bedroom_ceiling ("Primary Bedroom Ceiling Fan", Area: Primary Bedroom)
+  - Hardware: Lutron Caseta Smart Fan Speed Control.
+  - Rules: Turns on to 25% at 22:00 if sensor.bedroom_temp is above 69F; turns off automatically at 07:30.
+- fan.primary_bath_exhaust ("Primary Bath Exhaust Fan", Area: Primary Bath)
+  - Hardware: Panasonic WhisperCeiling 110 CFM fan controlled by a Zooz ZEN71 Z-Wave switch.
+  - Rules: Automatically turns on whenever Primary Bath humidity rises more than 12% above baseline (shower detection) and runs for 20 minutes after humidity drops back below 55%.
+
+Basement Humidity Control:
+- sensor.basement_humidity ("Basement Humidity Sensor", Area: Basement) — Aqara Zigbee sensor mounted near the mechanical rack.
+- humidifier.basement_dehumidifier ("Basement Dehumidifier", Area: Basement)
+  - Hardware: Midea Cube 50-pint dehumidifier (continuous drain hose routed into the basement floor sump) integrated via local Midea LAN integration.
+  - Target Humidity: 48% RH year-round to protect the basement homelab equipment and prevent musty odors. Alerts notify.mobile_app_sam if sensor.basement_humidity stays above 60% for more than 2 hours.

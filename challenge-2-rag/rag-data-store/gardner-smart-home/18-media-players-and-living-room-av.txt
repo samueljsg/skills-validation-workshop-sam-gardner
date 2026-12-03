@@ -1,0 +1,13 @@
+Document 18: Media Players, Living Room AV, and Announcements
+
+Media Player Entities:
+- media_player.living_room_tv ("Living Room TV", Area: Living Room)
+  - Hardware: LG C3 65-inch OLED TV + Apple TV 4K (3rd Gen, Ethernet) integrated locally via Home Assistant LG webOS and Apple TV integrations.
+  - Automation Link: When Apple TV starts playing a movie after sunset and input_boolean.movie_mode is enabled, light.living_room dims to 10%, light.living_room_lamp turns off, and cover.living_room_blinds closes.
+  - Note: The Apple TV 4K also serves as the primary Thread Border Router for Matter devices (including lock.front_door).
+- media_player.kitchen_speaker ("Kitchen Smart Speaker", Area: Kitchen)
+  - Hardware: Sonos Era 100 on the kitchen counter (local Sonos integration).
+  - Role: Primary household TTS announcement speaker for doorbell chimes, washer/dryer completion, and garage-left-open reminders.
+  - Announcement Policy:
+    - Non-critical announcements are muted during input_boolean.quiet_hours (22:00-07:00) and input_boolean.movie_mode.
+    - Life-safety alerts (binary_sensor.smoke_detector or any water leak sensor) ALWAYS override Quiet Hours and Movie Mode at 80% volume.

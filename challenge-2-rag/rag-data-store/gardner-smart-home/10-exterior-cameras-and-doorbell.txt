@@ -1,0 +1,14 @@
+Document 10: Exterior Cameras and Doorbell
+
+All cameras are PoE (Power over Ethernet) Reolink units integrated locally into Home Assistant with 14 days of continuous 24/7 recording stored on the Synology NAS (192.168.1.30). No cloud subscription is required.
+
+Camera Entities:
+- camera.front_doorbell ("Front Doorbell Camera", Area: Exterior - Front Porch)
+  - Hardware: Reolink Video Doorbell PoE (5MP, wired Ethernet to basement PoE switch).
+  - Features: Local person and package detection, two-way audio, and chime trigger. Pressing the doorbell plays a chime on media_player.kitchen_speaker (unless input_boolean.quiet_hours is on) and sends a rich snapshot notification to notify.mobile_app_sam and notify.mobile_app_lauren.
+- camera.driveway ("Driveway Camera", Area: Exterior - Driveway)
+  - Hardware: Reolink RLC-810A 4K PoE Bullet Camera mounted under the garage soffit.
+  - Features: Provides binary_sensor.motion_driveway (person/vehicle AI detection). Triggers light.driveway_floodlight and boosts light.garage_coach_lights to 100% after dark. Also supplies verification snapshots for cover.garage_door left-open alerts.
+- camera.back_patio ("Back Patio Camera", Area: Exterior - Backyard Patio)
+  - Hardware: Reolink RLC-820A 4K PoE Turret Camera mounted above the patio slider.
+  - Features: Monitors back deck, patio string-light area, and backyard gate. Person detection alerts are enabled only when alarm_control_panel.home is armed_away or during Quiet Hours (22:00 to 07:00).

@@ -1,0 +1,31 @@
+Document 23: Active Home Automations — Climate, Energy, and Life Safety
+
+Climate & Comfort Automations:
+1. Morning Warmup:
+   - Trigger: Weekdays at 06:30.
+   - Condition: input_boolean.vacation_mode is off.
+   - Action: Set climate.main_thermostat to 70F.
+2. Sam's Workday Office Climate:
+   - Trigger: Weekdays at 08:15 when person.sam is home.
+   - Action: Activate climate.office_minisplit if sensor.office_temp is below 68F or above 73F; turn off automatically at 18:00.
+3. Away Setback:
+   - Trigger: Both person.sam and person.lauren leave home for > 15 minutes.
+   - Condition: input_boolean.guest_mode is off.
+   - Action: Set climate.main_thermostat to 62F heat / 78F cool, turn off interior lights, arm alarm_control_panel.home to armed_away.
+4. Primary Bath Humidity Fan:
+   - Trigger: Primary Bath humidity spikes > 12% above baseline.
+   - Action: Run fan.primary_bath_exhaust until 20 minutes after humidity returns below 55%.
+
+Energy & EV Automations:
+5. Off-Peak EV Charging:
+   - Action: Enable switch.ev_charger_enable from 23:00 to 06:00 ($0.09/kWh) and disable during 16:00-20:00 weekday Peak hours ($0.34/kWh).
+6. Laundry Completion & Peak Warning:
+   - Action: Notify Sam and Lauren when sensor.washer_power or sensor.dryer_power finishes a cycle; send a gentle reminder if the dryer starts during 16:00-20:00 Peak hours.
+
+Life-Safety Automations (Highest Priority — Bypass Quiet Hours & Guest Mode):
+7. Emergency Water Leak Shutoff:
+   - Trigger: Any of the 4 Aqara leak sensors (water heater, laundry, kitchen sink, primary bath) detects water for > 5 seconds.
+   - Action: Immediately close valve.main_water_shutoff, flash kitchen/living room lights, announce on media_player.kitchen_speaker at 80%, and send critical push alerts to Sam and Lauren.
+8. Emergency Smoke/CO Response:
+   - Trigger: binary_sensor.smoke_detector triggers.
+   - Action: Turn all interior lights to 100%, unlock lock.front_door and lock.back_door, shut off climate.main_thermostat, and send critical alerts to Sam and Lauren.

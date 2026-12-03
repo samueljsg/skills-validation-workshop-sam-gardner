@@ -1,0 +1,20 @@
+Document 13: Main Electrical Panel Breaker Map (200A Garage Panel)
+
+Panel Location: Attached 2-Car Garage, north interior wall, next to the mudroom entry door.
+Main Service Rating: 200 Amps, Square D QO Load Center.
+
+Key Circuit Breaker Assignments:
+- Breaker #1 / #3 (30A, 240V Double-Pole): Carrier Heat Pump Outdoor Condenser.
+- Breaker #2 / #4 (30A, 240V Double-Pole): Basement Heat-Pump Water Heater (water_heater.basement_hpwh).
+- Breaker #5 / #7 (40A, 240V Double-Pole): Rooftop Solar Backfeed Breaker (Enphase IQ8M Combiner).
+- Breaker #6 / #8 (30A, 240V Double-Pole): Laundry Electric Dryer.
+- Breaker #9 (20A, 120V): Garage Overhead Lights (light.garage_overhead), Garage Ceiling Outlet (Chamberlain opener + ratgdo v2.5i), and Garage Workbench GFCI outlets.
+- Breaker #10 (15A, 120V): First Floor Lighting (Living Room, Dining Room, Hallway, Entryway, Mudroom).
+- Breaker #11 (20A, 120V GFCI): Front Exterior Lighting & Outlets (light.front_porch, light.garage_coach_lights, light.driveway_floodlight, light.landscape_pathway).
+- Breaker #12 (20A, 120V GFCI): Rear Exterior Lighting & Patio Outlets (light.back_patio_string, light.deck_step_lights, patio GFCI).
+- Breaker #13 (20A, 120V): Kitchen Overhead, Island, and Under-Cabinet Lighting.
+- Breaker #14 / #16 (60A, 240V Double-Pole): Tesla Wall Connector Gen 3 EV Charger (configured for 48A continuous max draw).
+- Breaker #15 (20A, 120V): Basement Utility & Network Rack (UPS, Home Assistant mini PC, Synology NAS, UniFi router, Lutron Bridge, Moen Flo power adapter).
+- Breaker #17 (15A, 120V): Second Floor Lighting (Primary Bedroom, Primary Bath, Guest Bedroom, Sam's Office).
+- Breaker #18 / #20 (15A, 240V Double-Pole): Sam's Office Mitsubishi Mini-Split (climate.office_minisplit).
+- Breaker #19 (20A, 120V): Basement Dehumidifier & Sump Pump.

@@ -1,0 +1,26 @@
+Document 25: Maintenance Schedule, Warranties, and Troubleshooting Runbooks
+
+Recurring Maintenance Schedule:
+- Every 90 Days: Replace HVAC air handler filter (20x25x4 MERV 13, Aprilaire 413 compatible) in the basement.
+- Every 6 Months (April & October):
+  - Clean Mitsubishi Office Mini-Split mesh filters (climate.office_minisplit).
+  - Flip ceiling fan direction (counter-clockwise in April for summer; clockwise in October for winter).
+  - Test binary_sensor.smoke_detector and check AA batteries on lock.front_door, lock.back_door, and lock.garage_entry_door.
+- Annually (October): Winterize Rachio 3 irrigation zones (blow out lines and close basement irrigation isolation valve).
+- Every Sunday: Refill Roborock S8 Pro Ultra clean water tank and empty dirty water tank.
+
+Key Warranties & Service Contacts:
+- HVAC (Carrier Infinity Heat Pump + Ecobee): Summit Mechanical HVAC — 10-year parts warranty (installed March 2023, expires March 2033).
+- Solar Array (Enphase IQ8M + Qcells 8.4 kW): Brightline Solar — 25-year panel/microinverter warranty (installed May 2024, expires May 2049).
+- Plumbing / Moen Flo & Rheem ProTerra Water Heater: ClearFlow Plumbing — Water heater 10-year tank/parts warranty (installed August 2024).
+- Electrical / Tesla Wall Connector & 200A Panel: VoltCraft Electric — Installed November 2024.
+
+Quick Troubleshooting Runbooks:
+1. Zigbee Devices Unresponsive:
+   - Check Zigbee2MQTT add-on status in Home Assistant (192.168.1.20). Verify Sonoff ZBDongle-P is firmly seated on its 6-foot USB 2.0 extension cable (never plug directly into a USB 3.0 port). Restart Zigbee2MQTT add-on.
+2. Garage Door (ratgdo) Shows Unavailable:
+   - Verify Breaker #9 in the garage panel has not tripped. Ping 192.168.1.45. If unreachable, unplug the ratgdo USB power adapter on the ceiling outlet for 10 seconds to reboot.
+3. Power Outage Recovery:
+   - The basement APC 600VA UPS keeps Home Assistant, the router, and Lutron Bridge online for ~45 minutes. If power stays out longer, HAOS gracefully shuts down at 15% UPS battery. Once utility power returns, verify Moen Flo valve.main_water_shutoff is open and check the Emporia Vue / Enphase Gateway reconnect on GardnerIoT.
+4. False Water Leak Shutoff:
+   - Dry the triggered Aqara leak sensor contacts thoroughly, confirm no actual plumbing leak exists, then tap "Open Main Water Valve" in Home Assistant or press the manual override button on the Moen Flo valve in the basement.

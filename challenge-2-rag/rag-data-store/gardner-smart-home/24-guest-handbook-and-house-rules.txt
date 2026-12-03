@@ -1,0 +1,14 @@
+Document 24: Guest Handbook and House Rules
+
+Welcome to Sam and Lauren's Smart Home!
+When guests stay overnight, Sam or Lauren toggles input_boolean.guest_mode ("Guest Mode") ON.
+
+What Guests Need to Know:
+- Guest Wi-Fi: Connect to SSID "GardnerGuest" (QR code card is on the Guest Bedroom nightstand).
+- Front Door Access: Use your assigned 6-digit Guest PIN (Slot 3 on lock.front_door) to unlock the front door. Press the Schlage logo on the keypad when leaving to lock it, or let it auto-lock after 10 minutes.
+- Lights & Switches: All wall switches (Lutron Caseta) work like normal physical switches — just press top for on, bottom for off, or use the side slider to dim. While Guest Mode is on, the Guest Bedroom, Hallway, and Living Room lights will NOT automatically turn off on you at bedtime.
+- Nighttime Hallway Light: Walking into the hallway after 10:00 PM automatically brings up a gentle 20% nightlight for 3 minutes.
+- Security Alarm: Automatic bedtime alarm arming is paused while Guest Mode is on, so feel free to step out onto the front porch or back patio without worrying about setting off the alarm.
+- Thermostat & Hot Water: You can adjust the hallway Ecobee thermostat directly on the screen at any time. The basement heat-pump water heater automatically switches to High Demand mode while Guest Mode is active so there is plenty of hot water.
+- Back Patio String Lights: Ask Sam or Lauren, or tap "Patio Lights" on the kitchen wall tablet; they automatically shut off at 11:30 PM.
+- Quiet Hours: 10:00 PM to 7:00 AM (kitchen speaker announcements are muted except for safety emergencies).

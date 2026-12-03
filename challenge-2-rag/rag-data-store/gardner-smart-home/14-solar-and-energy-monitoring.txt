@@ -1,0 +1,20 @@
+Document 14: Rooftop Solar and Whole-Home Energy Monitoring
+
+Solar Array:
+- System Size: 8.4 kW DC (21x Qcells 400W panels on the south-facing roof plane) with Enphase IQ8M microinverters and an Enphase IQ Gateway.
+- Installed: May 2024 (25-year panel and microinverter warranty).
+- Entity: sensor.solar_production_w ("Solar Production Power", Area: Exterior - Roof)
+  - Integration: Local Enphase Envoy integration in Home Assistant (static IP 192.168.1.48).
+  - Typical Peak Output: ~6.8 kW to 7.4 kW on clear summer midday; ~2.5 kW to 4.0 kW on clear winter days.
+
+Circuit-Level Energy Monitoring:
+- Hardware: Emporia Vue 3 Energy Monitor installed inside the 200A Garage Main Panel with 200A main CTs plus individual branch CTs on HVAC, EV charger, water heater, dryer, kitchen, and basement rack.
+- Entity: sensor.grid_import_w ("Net Grid Import Power", Area: Garage)
+  - Positive values = importing power from the utility grid.
+  - Negative values = exporting excess solar generation to the grid (net metering credit).
+
+Utility Time-of-Use (TOU) Rate Plan:
+- Off-Peak Window: 23:00 to 06:00 daily (lowest rate: $0.09/kWh) and all day Sunday.
+- Standard Window: 06:00 to 16:00 and 20:00 to 23:00 ($0.16/kWh).
+- Peak Window: 16:00 to 20:00 weekdays ($0.34/kWh).
+- Energy Policy: Avoid running the EV charger, electric dryer, or heat-pump water heater boost mode during the 16:00-20:00 Peak Window whenever possible.

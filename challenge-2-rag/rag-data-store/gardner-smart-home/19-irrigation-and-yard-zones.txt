@@ -1,0 +1,19 @@
+Document 19: Smart Irrigation and Yard Zones
+
+Controller Hardware: Rachio 3 Smart Sprinkler Controller (8-zone model, 4 zones currently active), mounted inside the garage near the south wall, connected via Wi-Fi and integrated into Home Assistant.
+
+Irrigation Zone Entities:
+- switch.irrigation_zone_1_front_lawn ("Front Lawn Sprinklers", Area: Exterior - Front Yard)
+  - Heads: Pop-up rotary heads. Default runtime: 20 minutes.
+- switch.irrigation_zone_2_garden_beds ("Front & Porch Garden Drip Line", Area: Exterior - Front Yard)
+  - Heads: Drip irrigation emitters for shrubs and flower beds. Default runtime: 30 minutes.
+- switch.irrigation_zone_3_back_lawn ("Backyard Lawn Sprinklers", Area: Exterior - Backyard)
+  - Heads: Pop-up rotor heads. Default runtime: 25 minutes.
+- switch.irrigation_zone_4_side_yard ("Side Yard Strip", Area: Exterior - Side Yard)
+  - Heads: Fixed spray nozzles along the west fence. Default runtime: 12 minutes.
+
+Watering Schedule & Weather Skips:
+- Active Season: April 15 through October 15 (system winterized and blown out every October; main irrigation isolation valve in basement shut off for winter).
+- Schedule: Runs at 05:30 on Tuesday, Thursday, and Saturday mornings.
+- Smart Skips: Automatically skips watering if > 0.25 inches of rain occurred in the last 24 hours, forecast rain probability exceeds 70%, wind exceeds 20 mph, or outdoor temp is below 40F.
+- Safety Coordination: Home Assistant alerts Sam if irrigation runs while valve.main_water_shutoff is closed.

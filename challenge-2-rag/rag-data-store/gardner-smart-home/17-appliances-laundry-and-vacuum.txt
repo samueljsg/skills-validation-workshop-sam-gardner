@@ -1,0 +1,15 @@
+Document 17: Smart Appliances, Laundry Monitoring, and Robot Vacuum
+
+Laundry Monitoring (Second Floor Laundry Room):
+- sensor.washer_power ("Washing Machine Power", Area: Laundry Room)
+  - Hardware: Zooz ZEN15 Heavy-Duty Z-Wave Appliance Smart Plug (rated for 15A motor loads).
+  - Automation: Detects wash cycle start (> 25W for 2 minutes) and cycle completion (< 3W for 4 minutes). Sends a push notification ("Washer is done!") to notify.mobile_app_sam and notify.mobile_app_lauren, and announces once on media_player.kitchen_speaker if input_boolean.quiet_hours is off.
+- sensor.dryer_power ("Electric Dryer Power", Area: Laundry Room)
+  - Hardware: Monitored via Emporia Vue 3 CT clamp on Breaker #6/#8 (30A 240V).
+  - Automation: Detects dryer completion (< 15W for 3 minutes after running > 500W) and notifies Sam and Lauren. Also sends a gentle reminder if the dryer is started during the 16:00-20:00 Peak electric window.
+
+Robot Vacuum:
+- vacuum.roborock_main_floor ("Main Floor Robot Vacuum", Area: Living Room / Dock under Mudroom bench)
+  - Hardware: Roborock S8 Pro Ultra (self-emptying and mop-washing dock).
+  - Schedule: Runs automatically on Monday, Wednesday, and Friday at 10:00 ONLY when both person.sam and person.lauren are away and input_boolean.guest_mode is off.
+  - Maintenance: Refill clean water tank and empty dirty water tank every Sunday; replace dust bag every 6-8 weeks.

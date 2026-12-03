@@ -1,0 +1,18 @@
+Document 09: Security Alarm Panel and Binary Sensors
+
+Alarm Control Panel:
+- alarm_control_panel.home ("Home Security Alarm", Area: Home)
+  - Hardware: Konnected Alarm Panel Pro (6-zone wired retrofit board in the basement utility area, powered via PoE, local ESPHome integration) paired with Home Assistant's Alarmo integration.
+  - Arming Modes:
+    - armed_home: Monitors perimeter door contacts (front, back, garage entry) with instant trigger; ignores interior motion sensors so Sam and Lauren can walk around at night.
+    - armed_away: Monitors all door contacts and interior motion sensors with a 30-second entry delay.
+  - Guest Mode Exception: Automatic arming is paused whenever input_boolean.guest_mode is on.
+
+Contact, Motion, and Life-Safety Binary Sensors:
+- binary_sensor.front_door_contact ("Front Door Sensor", Area: Entryway) — Wired magnetic reed switch via Konnected.
+- binary_sensor.back_door_contact ("Back Door Sensor", Area: Backyard Patio) — Aqara Zigbee Door/Window Sensor (CR1632 battery).
+- binary_sensor.garage_entry_contact ("Garage Entry Door Sensor", Area: Mudroom) — Wired magnetic reed switch via Konnected.
+- binary_sensor.motion_hallway ("Hallway Motion Sensor", Area: Hallway) — Aqara P1 Zigbee Motion Sensor (30-second cooldown, triggers Night Hallway Motion Light between 22:00 and 06:00).
+- binary_sensor.motion_driveway ("Driveway Motion Sensor", Area: Exterior - Driveway) — Person/vehicle detection binary sensor exposed by camera.driveway.
+- binary_sensor.smoke_detector ("Hallway Smoke & CO Detector", Area: Hallway) — First Alert Z-Wave Plus Smoke/CO Alarm (ZCOMBO-G).
+  - Safety Rule: If binary_sensor.smoke_detector triggers, Home Assistant immediately turns on ALL interior lights to 100%, unlocks lock.front_door and lock.back_door, shuts off climate.main_thermostat (to stop circulating smoke), and sends a critical bypass-Do-Not-Disturb alert to notify.mobile_app_sam and notify.mobile_app_lauren.

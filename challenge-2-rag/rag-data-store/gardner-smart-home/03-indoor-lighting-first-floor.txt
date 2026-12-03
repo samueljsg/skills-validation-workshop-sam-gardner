@@ -1,0 +1,27 @@
+Document 03: Indoor Lighting — First Floor
+
+Primary Lighting Protocol: Lutron Caseta smart dimmers and switches connected locally via the Lutron Smart Bridge Pro (static IP 192.168.1.21) for instant response and zero cloud dependency. Accent lamps and LED strips use Zigbee.
+
+First Floor Light Entities:
+- light.living_room ("Living Room Lights", Area: Living Room)
+  - Hardware: Lutron Caseta Diva Smart Dimmer (DVRF-6L), 6 recessed 3000K LED cans.
+  - Notes: Protected by Guest Mode Override; dimmed to 10% during Movie Mode.
+- light.living_room_lamp ("Living Room Floor Lamp", Area: Living Room)
+  - Hardware: Philips Hue White & Color Ambiance A19 (Zigbee via Zigbee2MQTT).
+  - Notes: Set to warm 2700K at 40% in the evening; turns off in Movie Mode.
+- light.kitchen ("Kitchen Lights", Area: Kitchen)
+  - Hardware: Lutron Caseta Diva Smart Dimmer, 6 recessed LED cans.
+  - Notes: Default daytime brightness 100%; drops to 60% after 21:00.
+- light.kitchen_island ("Kitchen Island Pendants", Area: Kitchen)
+  - Hardware: Lutron Caseta Diva Smart Dimmer, 3 pendant fixtures with dimmable LED Edison bulbs.
+- light.kitchen_under_cabinet ("Kitchen Under-Cabinet LEDs", Area: Kitchen)
+  - Hardware: GLEDOPTO Zigbee Pro RGBCCT LED strip controller (24V COB warm white strip).
+  - Notes: Automatically turns on at 30% as a nightlight when motion is detected after 22:00.
+- light.dining_chandelier ("Dining Room Chandelier", Area: Dining Room)
+  - Hardware: Lutron Caseta Diva Smart Dimmer.
+- light.hallway ("Hallway Light", Area: Hallway)
+  - Hardware: Lutron Caseta Smart Dimmer.
+  - Notes: Controlled by the "Night Hallway Motion Light" automation (20% brightness for 3 minutes between 22:00 and 06:00). Protected by Guest Mode Override.
+- light.mudroom ("Mudroom Light", Area: Mudroom)
+  - Hardware: Lutron Caseta Claro Smart Switch (on/off, non-dimmable).
+  - Notes: Turns on automatically for 5 minutes when binary_sensor.garage_entry_contact opens after sunset.

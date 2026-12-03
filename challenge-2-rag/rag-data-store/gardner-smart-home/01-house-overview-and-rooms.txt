@@ -1,0 +1,26 @@
+Document 01: Gardner Smart Home — Overview and Floor Plan
+
+Property Name: Gardner Smart Home
+Structure: 2-story single-family home, 2,400 sq ft, with an attached 2-car garage, unfinished basement utility room, front porch, driveway, and backyard deck/patio.
+Primary Residents: Sam and Lauren.
+Automation Platform: Home Assistant OS (HAOS), with local-first control prioritized across Lutron Caseta, Zigbee, Z-Wave, Matter over Thread, and ESPHome devices.
+
+Room / Area Directory:
+- First Floor:
+  - Entryway: Main front door, smart lock, contact sensor, doorbell view.
+  - Living Room: Main recessed lighting, floor lamp, ceiling fan, motorized blinds, smart TV.
+  - Kitchen: Main overhead lights, island pendants, under-cabinet LED strips, smart speaker, under-sink leak sensor.
+  - Dining Room: Chandelier dimmer.
+  - Hallway: Hallway overhead light, main thermostat, motion sensor, smoke/CO detector.
+  - Mudroom: Overhead motion-linked light, door to attached garage.
+  - Attached 2-Car Garage: Overhead shop lights, garage door opener (ratgdo), Tesla Wall Connector Gen 3, 200A main electrical panel.
+- Second Floor:
+  - Primary Bedroom: Overhead dimmer, ceiling fan, blackout roller shades, temperature/humidity sensor.
+  - Primary Bath: Vanity dimmer, humidity-controlled exhaust fan, under-vanity leak sensor.
+  - Office (Sam's): Desk/overhead light, dedicated Mitsubishi mini-split, temperature sensor.
+  - Guest Bedroom: Smart bulb/dimmer, linked to Guest Mode rules.
+  - Laundry Room: Washer and dryer smart power-monitoring plugs, floor leak sensor.
+- Basement:
+  - Utility Area: Heat-pump water heater, Moen Flo main water shutoff, dehumidifier, Home Assistant mini PC, Synology NAS, battery UPS.
+- Exterior:
+  - Front Porch, Driveway, Garage Exterior, Backyard Deck & Patio, Front/Back/Side Yard irrigation zones.

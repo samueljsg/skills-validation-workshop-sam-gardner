@@ -1,0 +1,26 @@
+Document 22: Active Home Automations — Lighting and Security
+
+Core Lighting Automations:
+1. Night Hallway Motion Light:
+   - Trigger: binary_sensor.motion_hallway turns on between 22:00 and 06:00.
+   - Action: Turn on light.hallway at 20% brightness for 3 minutes.
+2. Sunset Exterior Lighting:
+   - Trigger: 15 minutes before sunset.
+   - Action: Turn on light.front_porch, light.garage_coach_lights (60%), light.deck_step_lights, and light.landscape_pathway.
+   - Shutoff: light.landscape_pathway off at 22:30; light.garage_coach_lights dims to 30% at 22:30 (off at sunrise); light.front_porch and light.deck_step_lights off at 23:00 (front porch stays on if Guest Mode is on).
+3. Driveway Motion Boost:
+   - Trigger: binary_sensor.motion_driveway turns on between sunset and sunrise.
+   - Action: Turn on light.driveway_floodlight and boost light.garage_coach_lights to 100% for 5 minutes.
+4. Mudroom & Garage Entry Light:
+   - Trigger: cover.garage_door opens or binary_sensor.garage_entry_contact opens.
+   - Action: Turn on light.garage_overhead (auto-off after 15 min idle) and, after sunset, turn on light.mudroom for 5 minutes.
+
+Core Security Automations:
+5. Guest Mode Override:
+   - Condition/Trigger: input_boolean.guest_mode is on.
+   - Behavior: Keeps light.living_room, light.hallway, and light.guest_bedroom available, pauses automatic arming of alarm_control_panel.home, enables Guest Lock PIN Slot 3, and switches water_heater.basement_hpwh to High Demand mode.
+6. Bedtime Lockup (22:00):
+   - Action: Locks lock.front_door, lock.back_door, and lock.garage_entry_door (only if their respective contact sensors are closed), arms alarm_control_panel.home to armed_home (unless Guest Mode is on), and turns on input_boolean.quiet_hours.
+7. Garage Left Open Alert (Human-in-the-Loop):
+   - Trigger: cover.garage_door remains open for 15 minutes after 22:00.
+   - Action: Sends actionable notification + camera.driveway snapshot to notify.mobile_app_sam and notify.mobile_app_lauren. Never auto-closes unattended because no optical obstruction sensor is installed.

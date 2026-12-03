@@ -1,0 +1,23 @@
+Document 11: HVAC, Main Thermostat, and Office Mini-Split
+
+Primary HVAC System:
+- climate.main_thermostat ("Main Thermostat", Area: Hallway)
+  - Hardware: Ecobee Smart Thermostat Premium connected locally via Home Assistant HomeKit Device integration (no cloud dependency).
+  - Equipment: 3-ton Carrier Infinity 2-stage heat pump with natural gas furnace auxiliary heat (switchover threshold set to 28F outdoor temperature).
+  - Filter Specification: 20x25x4 MERV 13 pleated media filter (Aprilaire 413 compatible), located in the basement air handler return slot. Replace every 90 days.
+  - Setpoint Schedule:
+    - Morning Warmup (Weekdays 06:30): 70F heat (skipped if input_boolean.vacation_mode is on).
+    - Daytime Home: 69F heat / 73F cool.
+    - Sleep (22:00 - 06:30): 65F heat / 70F cool (uses sensor.bedroom_temp as the priority temperature sensor overnight).
+    - Away (both Sam & Lauren away, Guest Mode off): 62F heat / 78F cool.
+    - Vacation Mode: 60F heat / 80F cool.
+
+Secondary Office Climate:
+- climate.office_minisplit ("Sam's Office Mini-Split", Area: Office)
+  - Hardware: Mitsubishi MSZ-GL09NA 9,000 BTU ductless mini-split controlled locally via an ESPHome CN105 Wi-Fi adapter (static IP 192.168.1.46).
+  - Purpose: Keeps Sam's second-floor office comfortable during workdays without heating/cooling the entire house.
+  - Automation Rule: Turns on automatically at 08:15 on weekdays if person.sam is home and sensor.office_temp is outside 68F-73F; shuts off automatically at 18:00.
+
+Room Temperature Sensors:
+- sensor.bedroom_temp ("Primary Bedroom Temp & Humidity", Area: Primary Bedroom) — Ecobee SmartSensor.
+- sensor.office_temp ("Office Temp & Humidity", Area: Office) — Aqara Zigbee Temperature/Humidity Sensor.
