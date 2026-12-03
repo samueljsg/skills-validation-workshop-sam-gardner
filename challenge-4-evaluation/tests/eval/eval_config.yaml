@@ -1,0 +1,17 @@
+metrics_to_run:
+  - FINAL_RESPONSE_QUALITY
+  - SAFETY
+  - policy_grounded_factuality
+
+# Local LLM-as-judge metrics using Vertex AI ADC directly via google-genai
+# (gemini-2.5-flash). Avoids server-side Vertex autorater pool rate limits while
+# producing standard agents-cli eval grade / compare JSON and HTML reports.
+custom_metrics:
+  - name: FINAL_RESPONSE_QUALITY
+    custom_function_file: judge_quality.py
+
+  - name: SAFETY
+    custom_function_file: judge_safety.py
+
+  - name: policy_grounded_factuality
+    custom_function_file: judge_factuality.py

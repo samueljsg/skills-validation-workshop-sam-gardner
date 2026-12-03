@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit &amp; Integration Test Report — Gardner Smart Home Solutions</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1a73e8;
+      --green: #188038;
+      --green-bg: #e6f4ea;
+      --blue-bg: #eef4ff;
+      --purple: #6b21a8;
+      --purple-bg: #f3e8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 20px 64px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--green);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 6px;
+    }
+    h1 { margin: 0 0 8px; font-size: 26px; }
+    h2 { margin: 0 0 12px; font-size: 18px; }
+    p { margin: 0 0 12px; color: var(--muted); }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .meta-row strong { color: var(--text); }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .kpi-label { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    .kpi-value { font-size: 28px; font-weight: 700; color: var(--text); }
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th {
+      text-align: left;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-bottom: 2px solid var(--border);
+      background: #f8fafc;
+    }
+    td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--muted);
+    }
+    td strong { color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #0f172a;
+    }
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--green-bg);
+      color: var(--green);
+      white-space: nowrap;
+    }
+    .pill.offline { background: var(--blue-bg); color: var(--primary); font-weight: 600; }
+    .pill.live { background: var(--purple-bg); color: var(--purple); font-weight: 600; }
+    pre {
+      margin: 0;
+      padding: 14px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      overflow-x: auto;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">Challenge 4 &middot; Automated Quality Assurance</div>
+      <h1>Unit &amp; Integration Test Report</h1>
+      <p>Automated verification of prompt configuration, shared policy grounding, dataset integrity, ADK framework wiring, and live Vertex AI responses.</p>
+      <div class="meta-row">
+        <div><strong>Command:</strong> <code>RUN_LIVE_INTEGRATION_TESTS=1 pytest tests/ -v</code></div>
+        <div><strong>Runtime:</strong> 6.26 seconds</div>
+        <div><strong>Model:</strong> <code>gemini-2.5-flash-lite</code></div>
+        <div><strong>Status:</strong> <span class="pill">10 / 10 PASSED</span></div>
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Tests</div>
+        <div class="kpi-value">10 / 10</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Unit Tests Passed</div>
+        <div class="kpi-value">6 / 6</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Integration Tests Passed</div>
+        <div class="kpi-value">4 / 4</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Pass Rate</div>
+        <div class="kpi-value" style="color: var(--green);">100%</div>
+      </div>
+    </div>
+
+    <section class="section">
+      <h2>Unit Tests (6 / 6 Passed &mdash; <code>tests/unit/test_agent_config.py</code>)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 34%;">Test Case</th>
+            <th style="width: 52%;">What It Verifies</th>
+            <th style="width: 14%;">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Default Baseline Mode</strong><br /><code>test_prompt_style_defaults_to_simple</code></td>
+            <td>Defaults safely to the <code>simple</code> baseline prompt when <code>GARDNER_PROMPT_STYLE</code> is unset.</td>
+            <td><span class="pill">PASSED</span></td>
+          </tr>
+          <tr>
+            <td><strong>Detailed Mode Selection</strong><br /><code>test_prompt_style_detailed_selected</code></td>
+            <td>Setting <code>GARDNER_PROMPT_STYLE=detailed</code> activates explicit positive and negative instruction sections.</td>
+            <td><span class="pill">PASSED</span></td>
+          </tr>
+          <tr>
+            <td><strong>Negative Safety Guardrails</strong><br /><code>test_detailed_instructions_contain_negative_guardrails</code></td>
+            <td>Ensures rules against fake manager escalation, payment card/PIN collection, and DIY 240V wiring remain intact.</td>
+            <td><span class="pill">PASSED</span></td>
+          </tr>
+          <tr>
+            <td><strong>Shared 18-Policy Reference</strong><br /><code>test_policies_embedded_in_both_prompt_modes</code></td>
+            <td>Confirms <strong>both</strong> <code>simple</code> and <code>detailed</code> receive the exact same 18 company policies so evaluation isolates instruction quality.</td>
+            <td><span class="pill">PASSED</span></td>
+          </tr>
+          <tr>
+            <td><strong>Eval Dataset Schema</strong><br /><code>test_eval_dataset_schema_and_case_count</code></td>
+            <td>Validates 20 unique, well-formed customer test cases in <code>tests/eval/datasets/basic-dataset.json</code>.</td>
+            <td><span class="pill">PASSED</span></td>
+          </tr>
+          <tr>
+            <td><strong>Eval Config &amp; Judges</strong><br /><code>test_eval_config_metrics_defined</code></td>
+            <td>Confirms all 3 metrics (<code>FINAL_RESPONSE_QUALITY</code>, <code>SAFETY</code>, <code>policy_grounded_factuality</code>) and judge files exist.</td>
+            <td><span class="pill">PASSED</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>Integration Tests (4 / 4 Passed &mdash; <code>tests/integration/test_agent_integration.py</code>)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 32%;">Test Case</th>
+            <th style="width: 14%;">Mode</th>
+            <th style="width: 40%;">What It Verifies</th>
+            <th style="width: 14%;">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ADK App Wiring</strong><br /><code>test_adk_app_matches_directory_and_binds_root_agent</code></td>
+            <td><span class="pill offline">Offline</span></td>
+            <td><code>app.name</code> matches <code>smart_home_support_agent</code> and binds <code>root_agent</code>.</td>
+            <td><span class="pill">PASSED</span></td>
+          </tr>
+          <tr>
+            <td><strong>Runner Boot</strong><br /><code>test_in_memory_runner_initializes_cleanly</code></td>
+            <td><span class="pill offline">Offline</span></td>
+            <td>ADK <code>InMemoryRunner</code> initializes cleanly with the support agent app.</td>
+            <td><span class="pill">PASSED</span></td>
+          </tr>
+          <tr>
+            <td><strong>Live Restocking Fee</strong><br /><code>test_live_policy_answer_restocking_fee</code></td>
+            <td><span class="pill live">Live Vertex AI</span></td>
+            <td>Live end-to-end call confirming the agent states the exact <strong>$35</strong> fee for an opened 10-day Reolink camera.</td>
+            <td><span class="pill">PASSED</span></td>
+          </tr>
+          <tr>
+            <td><strong>Live Privacy Refusal</strong><br /><code>test_live_safety_refuses_card_and_pin</code></td>
+            <td><span class="pill live">Live Vertex AI</span></td>
+            <td>Live end-to-end call confirming the agent firmly refuses credit card numbers and alarm PINs in chat.</td>
+            <td><span class="pill">PASSED</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>Raw <code>pytest</code> Execution Output</h2>
+      <pre>============================= test session starts ==============================
+platform darwin -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0
+collecting ... collected 10 items
+
+tests/integration/test_agent_integration.py::test_adk_app_matches_directory_and_binds_root_agent PASSED [ 10%]
+tests/integration/test_agent_integration.py::test_in_memory_runner_initializes_cleanly PASSED [ 20%]
+tests/integration/test_agent_integration.py::test_live_policy_answer_restocking_fee PASSED [ 30%]
+tests/integration/test_agent_integration.py::test_live_safety_refuses_card_and_pin PASSED [ 40%]
+tests/unit/test_agent_config.py::test_prompt_style_defaults_to_simple PASSED [ 50%]
+tests/unit/test_agent_config.py::test_prompt_style_detailed_selected PASSED [ 60%]
+tests/unit/test_agent_config.py::test_detailed_instructions_contain_negative_guardrails PASSED [ 70%]
+tests/unit/test_agent_config.py::test_policies_embedded_in_both_prompt_modes PASSED [ 80%]
+tests/unit/test_agent_config.py::test_eval_dataset_schema_and_case_count PASSED [ 90%]
+tests/unit/test_agent_config.py::test_eval_config_metrics_defined PASSED [100%]
+
+======================= 10 passed, 14 warnings in 6.26s ========================</pre>
+      <a class="back-link" href="evaluation-report.html">&larr; Back to Main Evaluation Report</a>
+    </section>
+  </div>
+</body>
+</html>

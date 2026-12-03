@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.adk/
+.google-agents-cli/
+.DS_Store
+.env
+artifacts/traces_*

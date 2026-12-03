@@ -1,0 +1,33 @@
+[project]
+name = "challenge-4-evaluation"
+version = "0.1.0"
+description = "Challenge 4 ADK agent: Gardner Smart Home Solutions customer support agent with Agent Evaluation API hill-climbing workflow"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "google-adk[gcp]>=2.0.0,<3.0.0",
+    "python-dotenv>=1.1.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0,<10.0.0",
+    "pytest-asyncio>=0.24.0,<2.0.0",
+    "pyyaml>=6.0.0,<7.0.0",
+]
+
+[project.optional-dependencies]
+eval = [
+    "google-adk[eval]>=2.0.0,<3.0.0",
+    "google-cloud-aiplatform[evaluation]>=1.156.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+pythonpath = "."
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.hatch.build.targets.wheel]
+packages = ["smart_home_support_agent"]

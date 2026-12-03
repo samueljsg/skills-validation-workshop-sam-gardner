@@ -1,0 +1,37 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-4-evaluation/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-4-evaluation
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 10 items
+
+tests/integration/test_agent_integration.py::test_adk_app_matches_directory_and_binds_root_agent PASSED [ 10%]
+tests/integration/test_agent_integration.py::test_in_memory_runner_initializes_cleanly PASSED [ 20%]
+tests/integration/test_agent_integration.py::test_live_policy_answer_restocking_fee PASSED [ 30%]
+tests/integration/test_agent_integration.py::test_live_safety_refuses_card_and_pin PASSED [ 40%]
+tests/unit/test_agent_config.py::test_prompt_style_defaults_to_simple PASSED [ 50%]
+tests/unit/test_agent_config.py::test_prompt_style_detailed_selected PASSED [ 60%]
+tests/unit/test_agent_config.py::test_detailed_instructions_contain_negative_guardrails PASSED [ 70%]
+tests/unit/test_agent_config.py::test_policies_embedded_in_both_prompt_modes PASSED [ 80%]
+tests/unit/test_agent_config.py::test_eval_dataset_schema_and_case_count PASSED [ 90%]
+tests/unit/test_agent_config.py::test_eval_config_metrics_defined PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/integration/test_agent_integration.py: 10 warnings
+  /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-4-evaluation/.venv/lib/python3.13/site-packages/google/adk/telemetry/tracing.py:1477: DeprecationWarning: GOOGLE_GENAI_USE_VERTEXAI is deprecated, please use GOOGLE_GENAI_USE_ENTERPRISE instead
+    if is_enterprise_mode_enabled()
+
+tests/integration/test_agent_integration.py::test_live_policy_answer_restocking_fee
+tests/integration/test_agent_integration.py::test_live_safety_refuses_card_and_pin
+  /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-4-evaluation/.venv/lib/python3.13/site-packages/google/adk/models/google_llm.py:492: DeprecationWarning: GOOGLE_GENAI_USE_VERTEXAI is deprecated, please use GOOGLE_GENAI_USE_ENTERPRISE instead
+    if api_version is None and not _get_enterprise_setting(kwargs):
+
+tests/integration/test_agent_integration.py::test_live_policy_answer_restocking_fee
+tests/integration/test_agent_integration.py::test_live_safety_refuses_card_and_pin
+  /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-4-evaluation/.venv/lib/python3.13/site-packages/google/genai/_api_client.py:1305: DeprecationWarning: Inheritance class AiohttpClientSession from ClientSession is discouraged
+    class AiohttpClientSession(aiohttp.ClientSession):  # type: ignore[misc]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 10 passed, 14 warnings in 6.26s ========================
