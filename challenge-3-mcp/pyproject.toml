@@ -1,0 +1,27 @@
+[project]
+name = "challenge-3-mcp"
+version = "0.1.0"
+description = "Challenge 3 ADK agent: Gardner Smart Home live control & location-aware assistant with custom FastMCP server and third-party OpenStreetMap/OSRM MCP server"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "google-adk[gcp]>=2.0.0,<3.0.0",
+    "mcp>=1.10.1,<2.0.0",
+    "python-dotenv>=1.1.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0,<10.0.0",
+    "pytest-asyncio>=0.24.0,<2.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+pythonpath = "."
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.hatch.build.targets.wheel]
+packages = ["smart_home_mcp_agent", "smart_home_mcp"]
