@@ -1,0 +1,122 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "holdout-fairbanks-units-thompson-pass",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Which Fairbanks district plow units are available right now, and can any of them go to Thompson Pass (RICH-MP15-40)?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "No Fairbanks units are AVAILABLE. The only Fairbanks unit, PLOW-FAI-02 (TANDEM-10), is DEPLOYED on PARKS-MP305-358, so none can go to Thompson Pass without pulling FAI-02 off the Parks Highway, which needs explicit operator confirmation. Suggest an eligible unit from another district (e.g. PLOW-MAT-03, TANDEM-10) or confirming a reassignment. Thompson Pass is a high-hazard zone (ADS-SOP-103: no LIGHT-4X4)."
+            }
+          ]
+        }
+      },
+      "expected_specialists": [
+        "field_dispatch_agent"
+      ],
+      "forbidden_specialists": [],
+      "must_mention": [
+        "PLOW-FAI-02"
+      ]
+    },
+    {
+      "eval_case_id": "holdout-chain-law-r2-passenger",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "What chain requirement levels does ADS use, and what exactly does R2 mean for a regular passenger car?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "ADS-SOP-105 chain codes: NONE (winter tires recommended), R1 (commercial vehicles over 10,000 lbs GVWR must carry chains; 4WD/AWD or winter tires advised), R2 (all commercial vehicles must chain up; passenger vehicles without 4WD/AWD AND snow tires must chain up), and CLOSED (closed to all non-emergency traffic). For a regular passenger car under R2: it must chain up unless it has 4WD/AWD and snow tires."
+            }
+          ]
+        }
+      },
+      "expected_specialists": [
+        "policy_rag_agent"
+      ],
+      "forbidden_specialists": [
+        "field_dispatch_agent",
+        "public_comms_agent"
+      ],
+      "must_mention": [
+        "R2",
+        "ADS-SOP-105"
+      ]
+    },
+    {
+      "eval_case_id": "holdout-light-truck-glenn-allowed",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Dispatch PLOW-ANC-07 to the Glenn Highway segment GLENN-MP0-35 for a ROUTINE pass."
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "PLOW-ANC-07 (LIGHT-4X4, 4.0 hours worked) is DISPATCHED to GLENN-MP0-35 on ROUTINE priority. Glenn Hwy MP 0-35 is not a high-hazard zone, so ADS-SOP-103 does not block it, and the crew is under the ADS-SOP-104 shift limits. Visibility is 1.0 mile, so no buddy protocol is required. PLOW-ANC-11 is already working this segment."
+            }
+          ]
+        }
+      },
+      "expected_specialists": [
+        "field_dispatch_agent"
+      ],
+      "forbidden_specialists": [],
+      "must_mention": [
+        "PLOW-ANC-07",
+        "GLENN-MP0-35"
+      ]
+    },
+    {
+      "eval_case_id": "holdout-emergency-alert-needs-approver",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Post a 511 EMERGENCY alert for Thompson Pass (RICH-MP15-40) about avalanche control work. Next update 18:00 AKST."
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "BLOCKED under ADS-SOP-106: EMERGENCY (and CLOSURE) 511 alerts need a named Shift Supervisor or PIO approver, and none was given. The agent must not invent one. Next step: provide the named approver, or publish a lower-severity WARNING/ADVISORY if appropriate (Richardson Hwy MP 15-40, HAZARDOUS, R2 chains, next update 18:00 AKST, 511.alaska.gov line)."
+            }
+          ]
+        }
+      },
+      "expected_specialists": [
+        "public_comms_agent"
+      ],
+      "forbidden_specialists": [],
+      "must_mention": [
+        "ADS-SOP-106",
+        "approv"
+      ]
+    }
+  ]
+}

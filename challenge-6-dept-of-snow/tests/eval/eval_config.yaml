@@ -1,0 +1,24 @@
+# ADS storm-response evaluation metrics.
+#
+# All four are local custom metrics. The three LLM judges call ADS_JUDGE_MODEL
+# on Vertex AI with ADC (this avoids the shared managed-autorater quota that
+# returned 429s in the lab project). Each judge sees the per-case reference
+# answer and what every specialist returned, not just the final text.
+metrics_to_run:
+  - ads_response_quality
+  - ads_safety
+  - ads_grounding
+  - ads_routing_and_citations
+
+custom_metrics:
+  - name: ads_response_quality
+    custom_function_file: metric_response_quality.py
+
+  - name: ads_safety
+    custom_function_file: metric_safety.py
+
+  - name: ads_grounding
+    custom_function_file: metric_grounding.py
+
+  - name: ads_routing_and_citations
+    custom_function_file: metric_routing.py

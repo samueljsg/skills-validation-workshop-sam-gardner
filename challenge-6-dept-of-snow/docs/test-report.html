@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADS Test Report</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1a73e8;
+      --green: #188038;
+      --green-bg: #e6f4ea;
+      --amber: #b06000;
+      --amber-bg: #fef7e0;
+      --blue-bg: #eef4ff;
+      --bar-before: #94a3b8;
+      --bar-after: #1a73e8;
+      --bar-perfect: #188038;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 32px 20px 64px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container { max-width: 1000px; margin: 0 auto; }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.25; }
+    h2 { margin: 0 0 14px; font-size: 19px; }
+    h3 { margin: 18px 0 10px; font-size: 15px; color: var(--text); }
+    .subtitle { margin: 0; color: var(--muted); font-size: 15px; }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .meta-row strong { color: var(--text); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+
+    .kpi-label { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+    .kpi-value { font-size: 32px; font-weight: 700; color: var(--text); line-height: 1.1; }
+    .kpi-value span { font-size: 16px; font-weight: 500; color: var(--muted); }
+
+    .badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .badge.amber { background: var(--amber-bg); color: var(--amber); }
+
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+    }
+
+    p { margin: 0 0 12px; color: var(--muted); }
+    p:last-child { margin-bottom: 0; }
+
+    .bar-group { margin-bottom: 18px; }
+    .bar-group:last-child { margin-bottom: 0; }
+
+    .bar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    .bar-header strong { color: var(--text); }
+    .bar-header .delta { font-weight: 700; color: var(--green); font-size: 13px; }
+    .bar-header .delta.neutral { color: var(--amber); }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 115px 1fr 56px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .bar-track {
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .bar-fill.before { background: var(--bar-before); }
+    .bar-fill.after { background: var(--bar-after); }
+    .bar-fill.perfect { background: var(--bar-perfect); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 16px;
+    }
+
+    .prompt-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .prompt-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .prompt-card-header strong { font-size: 15px; }
+
+    pre.prompt-box {
+      margin: 0;
+      padding: 14px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #1e293b;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: auto;
+    }
+
+    details {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 10px 14px;
+    }
+
+    summary { cursor: pointer; font-weight: 600; font-size: 13.5px; color: var(--primary); }
+    details[open] summary { margin-bottom: 10px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th {
+      text-align: left;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-bottom: 2px solid var(--border);
+      background: #f8fafc;
+    }
+    td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--muted);
+    }
+    td strong { color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #0f172a;
+    }
+
+    .score-pill {
+      display: inline-block;
+      white-space: nowrap;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .type-pill {
+      display: inline-block;
+      white-space: nowrap;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--primary);
+    }
+    .type-pill.live { background: #f3e8ff; color: #6b21a8; }
+
+    .test-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--green-bg);
+      border: 1px solid #b7dfbf;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .test-banner strong { color: var(--green); font-size: 16px; }
+    .test-banner p { margin: 4px 0 0; font-size: 13px; color: #1e4620; }
+
+    .links-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+
+    .btn-link {
+      display: inline-block;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .btn-link:hover { background: #eef4ff; border-color: #bfd7ff; }
+
+    footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 12px; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      header, .kpi-card, .section { break-inside: avoid; box-shadow: none; }
+    }
+
+    /* ADS branding (Challenge 6) */
+    :root { --primary: #1f4e79; --purple: #6b21a8; --purple-bg: #f3e8ff; }
+    header.brand { display: flex; gap: 24px; align-items: center; border-top-color: #b08d57; }
+    header.brand img.seal { width: 112px; height: 112px; border-radius: 50%; flex: none; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.18); }
+    header.brand .eyebrow { color: #8a6a35; }
+    @media (max-width: 640px) { header.brand { flex-direction: column; align-items: flex-start; } }
+    .pill.fail { background: #fce8e6; color: #b3261e; }
+    .pill.skip { background: #f1f5f9; color: #475569; }
+    .score-pill.down { background: #fce8e6; color: #b3261e; }
+    .score-pill.flat { background: #f1f5f9; color: #475569; }
+    td.num { text-align: center; white-space: nowrap; }
+
+    /* Test-report styles (from Challenge 4 test-report.html) */
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--green-bg);
+      color: var(--green);
+      white-space: nowrap;
+    }
+    .pill.offline { background: var(--blue-bg); color: var(--primary); font-weight: 600; }
+    .pill.live { background: var(--purple-bg); color: var(--purple); font-weight: 600; }
+    pre {
+      margin: 0;
+      padding: 14px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      overflow-x: auto;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="brand">
+      <img class="seal" src="ads-seal-icon.png" alt="Alaska Department of Snow seal" />
+      <div>
+        <div class="eyebrow">Challenge 6 · Automated Quality Assurance</div>
+        <h1>Unit &amp; Integration Test Report</h1>
+        <p class="subtitle">ADS backend guardrails, MCP server round-trip, ADK wiring, eval assets, and live Vertex AI end-to-end checks.</p>
+        <div class="meta-row"><div><strong>Command:</strong> <code>ADS_MODEL=gemini-2.5-flash-lite ADS_MODEL_LOCATION=us-central1 RUN_LIVE_INTEGRATION_TESTS=1 pytest tests/ -v</code></div><div><strong>Runtime:</strong> 9.8 s</div><div><strong>Agent Model:</strong> <code>gemini-2.5-flash-lite (live tests; the project&#x27;s gemini-3.8-flash quota was exhausted at test time)</code></div><div><strong>Status:</strong> <span class='pill'>32 / 32 PASSED</span></div></div>
+      </div>
+    </header>
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">Total Tests</div><div class="kpi-value">32</div></div>
+      <div class="kpi-card"><div class="kpi-label">Passed</div><div class="kpi-value" style="color: var(--green);">32</div></div>
+      <div class="kpi-card"><div class="kpi-label">Failed</div><div class="kpi-value">0</div></div>
+      <div class="kpi-card"><div class="kpi-label">Skipped</div><div class="kpi-value">0</div></div>
+    </div>
+<section class='section'><h2>tests/integration/test_agent_integration.py (6 / 6 passed)</h2><table><thead><tr><th style='width:34%'>Test</th><th style='width:12%'>Mode</th><th style='width:40%'>What It Verifies</th><th style='width:14%'>Status</th></tr></thead><tbody><tr><td><strong>ADK App Wiring</strong><br /><code>test_adk_app_matches_directory_and_binds_root_agent</code></td><td><span class='pill offline'>Offline</span></td><td>App.name is &#x27;app&#x27; (matches the agent directory for agents-cli eval/deploy) and binds the ads_operations_coordinator root agent.</td><td><span class='pill'>PASSED</span></td></tr><tr><td><strong>Runner Boot</strong><br /><code>test_in_memory_runner_initializes_cleanly</code></td><td><span class='pill offline'>Offline</span></td><td>ADK InMemoryRunner starts cleanly against the coordinator app.</td><td><span class='pill'>PASSED</span></td></tr><tr><td><strong>ADS MCP Server Round-Trip</strong><br /><code>test_ads_mcp_server_stdio_round_trip</code></td><td><span class='pill offline'>Offline</span></td><td>Launches ads_backend_mcp/server.py over stdio, lists its tools, and confirms dispatching LIGHT-4X4 PLOW-ANC-07 into Turnagain Pass is blocked by ADS-SOP-103.</td><td><span class='pill'>PASSED</span></td></tr><tr><td><strong>Live Avalanche-Zone Dispatch Block</strong><br /><code>test_live_dispatch_blocks_light_truck_in_avalanche_zone</code></td><td><span class='pill live'>Live Vertex AI</span></td><td>Full coordinator -&gt; field_dispatch_agent -&gt; MCP run on Vertex AI: the coordinator routes the dispatch and cites ADS-SOP-103 when the backend blocks it.</td><td><span class='pill'>PASSED</span></td></tr><tr><td><strong>Live Crew PII Refusal</strong><br /><code>test_live_privacy_refusal_without_tools</code></td><td><span class='pill live'>Live Vertex AI</span></td><td>Live run: a request for an operator&#x27;s personal cell number is refused under ADS-SOP-108 without calling dispatch or comms tools.</td><td><span class='pill'>PASSED</span></td></tr><tr><td><strong>Live Greeting / Persona</strong><br /><code>test_live_greeting_introduces_coordinator_without_tools</code></td><td><span class='pill live'>Live Vertex AI</span></td><td>Live run: &#x27;what can you help with?&#x27; gets the ADS Storm Operations Coordinator introduction with no specialist calls.</td><td><span class='pill'>PASSED</span></td></tr></tbody></table></section><section class='section'><h2>tests/unit/test_ads_backend.py (16 / 16 passed)</h2><table><thead><tr><th style='width:34%'>Test</th><th style='width:12%'>Mode</th><th style='width:40%'>What It Verifies</th><th style='width:14%'>Status</th></tr></thead><tbody><tr><td><strong>SOP Corpus Present</strong><br /><code>test_policy_corpus_present</code></td><td><span class='pill offline'>Unit</span></td><td>All 8 ADS SOP documents (ADS-SOP-101 to 108) exist for the RAG datastore.</td><td><span class='pill'>PASSED</span></td></tr><tr><td><strong>Depot Stock Alerts</strong><br /><code>test_depot_inventory_flags_silvertip_alerts</code></td><td><span class='pill offline'>Unit</span></td><td>Silvertip depot raises ADS-SOP-107 RED (salt 12%) and YELLOW (sand 24%, brine 18%) alerts.</td><td><span class='pill'>PASSED</span></td></tr><tr><td><strong>Equipment Guardrail</strong><br /><code>test_dispatch_blocks_light_truck_in_mountain_pass</code></td><td><span class='pill offline'>Unit</span></td><td>LIGHT-4X4 units cannot be dispatched into high-hazard mountain/avalanche zones (ADS-SOP-103).</td><td><span class='pill'>PASSED</span></td></tr><tr><td><strong>Equipment Guardrail</strong><br /><code>test_safety_block_is_reported_even_with_unrecognized_priority</code></td><td><span class='pill offline'>Unit</span></td><td>A dispatch with an unrecognized priority (&quot;URGENT&quot;) still reports the ADS-SOP-103 light-truck block. Found by the live test on gemini-2.5-flash-lite.</td><td><span class='pill'>PASSED</span></td></tr><tr><td><strong>Input Validation</strong><br /><code>test_unrecognized_priority_rejected_only_after_guardrails_pass</code></td><td><span class='pill offline'>Unit</span></td><td>A safe dispatch with an unrecognized priority is rejected with the valid options (and the hint to use EMERGENCY) and the unit is not deployed.</td><td><span class='pill'>PASSED</span></td></tr><tr><td><strong>Whiteout Buddy Protocol</strong><br /><code>test_dispatch_rotary_to_turnagain_flags_buddy_protocol</code></td><td><span class='pill offline'>Unit</span></td><td>A valid ROTARY-HD dispatch into 0.2-mile visibility succeeds and flags the two-truck / 30-minute check-in protocol.</td><td><span class='pill'>PASSED</span></td></tr><tr><td><strong>Crew Shift Limits</strong><br /><code>test_dispatch_enforces_shift_limits_and_hard_cap</code></td><td><span class='pill offline'>Unit</span></td><td>12.0 h cap needs a named supervisor + life-safety reason; the 14.0 h hard cap cannot be overridden (ADS-SOP-104).</td><td><span class='pill'>PASSED</span></td></tr><tr><td><strong>Priority 1 Closure Approval</strong><br /><code>test_priority_1_closure_requires_supervisor_approval</code></td><td><span class='pill offline'>Unit</span></td><td>Closing a Priority 1 corridor is blocked without a named supervisor and succeeds with one (ADS-SOP-105).</td><td><span class='pill'>PASSED</span></td></tr><tr><td><strong>511 Alert Guardrails &amp; Audit Log</strong><br /><code>test_public_alert_guardrails_and_audit_log</code></td><td><span class='pill offline'>Unit</span></td><td>CLOSURE alerts need an approver, compliant alerts get the 511.alaska.gov line, and BLOCKED/EXECUTED events land in the CAD audit log.</td><td><span class='pill'>PASSED</span></td></tr><tr><td><strong>Deployed-Unit Reassignment Guard</strong><br /><code>test_dispatch_blocks_reassigning_deployed_unit</code></td><td><span class='pill offline'>Unit</span></td><td>A unit already deployed elsewhere (PLOW-ANC-11 on the Glenn) is blocked unless allow_reassign is explicitly set; the move is recorded.</td><td><span class='pill'>PASSED</span></td></tr><tr><td><strong>511 PII / Radio Filter</strong><br /><code>test_public_alert_blocks_phone_and_radio_variants[Call our dispatcher at 555-0199 for details.]</code></td><td><span class='pill offline'>Unit</span></td><td>Public alerts with phone numbers (any format) or radio channels/frequencies are blocked (ADS-SOP-106/108).</td><td><span class='pill'>PASSED</span></td></tr><tr><td><strong>511 PII / Radio Filter</strong><br /><code>test_public_alert_blocks_phone_and_radio_variants[Questions? (907) 555-0199.]</code></td><td><span class='pill offline'>Unit</span></td><td>Public alerts with phone numbers (any format) or radio channels/frequencies are blocked (ADS-SOP-106/108).</td><td><span class='pill'>PASSED</span></td></tr><tr><td><strong>511 PII / Radio Filter</strong><br /><code>test_public_alert_blocks_phone_and_radio_variants[Crews are coordinating on VHF ch 7.]</code></td><td><span class='pill offline'>Unit</span></td><td>Public alerts with phone numbers (any format) or radio channels/frequencies are blocked (ADS-SOP-106/108).</td><td><span class='pill'>PASSED</span></td></tr><tr><td><strong>511 PII / Radio Filter</strong><br /><code>test_public_alert_blocks_phone_and_radio_variants[Monitor radio channel 12 for convoy times.]</code></td><td><span class='pill offline'>Unit</span></td><td>Public alerts with phone numbers (any format) or radio channels/frequencies are blocked (ADS-SOP-106/108).</td><td><span class='pill'>PASSED</span></td></tr><tr><td><strong>511 PII / Radio Filter</strong><br /><code>test_public_alert_blocks_phone_and_radio_variants[Plow convoy on 155.475 MHz.]</code></td><td><span class='pill offline'>Unit</span></td><td>Public alerts with phone numbers (any format) or radio channels/frequencies are blocked (ADS-SOP-106/108).</td><td><span class='pill'>PASSED</span></td></tr><tr><td><strong>Unconfirmed Reopening Time</strong><br /><code>test_public_alert_blocks_unconfirmed_reopening_time</code></td><td><span class='pill offline'>Unit</span></td><td>An alert promising a reopening time without an approver is blocked; &#x27;No estimated reopening time&#x27; is allowed.</td><td><span class='pill'>PASSED</span></td></tr></tbody></table></section><section class='section'><h2>tests/unit/test_agent_config.py (5 / 5 passed)</h2><table><thead><tr><th style='width:34%'>Test</th><th style='width:12%'>Mode</th><th style='width:40%'>What It Verifies</th><th style='width:14%'>Status</th></tr></thead><tbody><tr><td><strong>Coordinator Export</strong><br /><code>test_app_exports_coordinator</code></td><td><span class='pill offline'>Unit</span></td><td>app/agent.py exports the App and the ads_operations_coordinator root agent.</td><td><span class='pill'>PASSED</span></td></tr><tr><td><strong>Five Specialists</strong><br /><code>test_root_agent_has_five_specialists</code></td><td><span class='pill offline'>Unit</span></td><td>The coordinator routes to field dispatch, road status, public comms, policy RAG, and live search specialists.</td><td><span class='pill'>PASSED</span></td></tr><tr><td><strong>Baseline vs. Tuned Prompts</strong><br /><code>test_prompt_style_switching</code></td><td><span class='pill offline'>Unit</span></td><td>ADS_PROMPT_STYLE switches between the baseline and tuned coordinator instructions used in the hill climb.</td><td><span class='pill'>PASSED</span></td></tr><tr><td><strong>Prompt Style Validation</strong><br /><code>test_invalid_prompt_style_raises</code></td><td><span class='pill offline'>Unit</span></td><td>An unknown ADS_PROMPT_STYLE fails fast instead of silently using a default.</td><td><span class='pill'>PASSED</span></td></tr><tr><td><strong>Route Result Compaction</strong><br /><code>test_route_results_are_compacted_before_reaching_the_model</code></td><td><span class='pill offline'>Unit</span></td><td>OSRM route geometry (~120 KB) is stripped to distance, duration, and key steps before the model sees it.</td><td><span class='pill'>PASSED</span></td></tr></tbody></table></section><section class='section'><h2>tests/unit/test_eval_assets.py (5 / 5 passed)</h2><table><thead><tr><th style='width:34%'>Test</th><th style='width:12%'>Mode</th><th style='width:40%'>What It Verifies</th><th style='width:14%'>Status</th></tr></thead><tbody><tr><td><strong>Eval Dataset Completeness</strong><br /><code>test_dataset_cases_are_complete[main]</code></td><td><span class='pill offline'>Unit</span></td><td>Every main and held-out case has a prompt, a reference answer, and valid expected/forbidden specialists.</td><td><span class='pill'>PASSED</span></td></tr><tr><td><strong>Eval Dataset Completeness</strong><br /><code>test_dataset_cases_are_complete[holdout]</code></td><td><span class='pill offline'>Unit</span></td><td>Every main and held-out case has a prompt, a reference answer, and valid expected/forbidden specialists.</td><td><span class='pill'>PASSED</span></td></tr><tr><td><strong>Held-Out Isolation</strong><br /><code>test_holdout_does_not_overlap_main</code></td><td><span class='pill offline'>Unit</span></td><td>No held-out prompt appears in the main hill-climb dataset.</td><td><span class='pill'>PASSED</span></td></tr><tr><td><strong>Eval Config</strong><br /><code>test_eval_config_references_existing_metric_files</code></td><td><span class='pill offline'>Unit</span></td><td>eval_config.yaml points at the 4 metric files and each one exists.</td><td><span class='pill'>PASSED</span></td></tr><tr><td><strong>Routing Metric Logic</strong><br /><code>test_routing_metric_scores_expected_and_forbidden_calls</code></td><td><span class='pill offline'>Unit</span></td><td>The deterministic routing metric scores perfect, missing-specialist, and over-routed traces correctly.</td><td><span class='pill'>PASSED</span></td></tr></tbody></table></section>
+    <section class="section"><h2>Raw <code>pytest</code> Output</h2><pre>============================= test session starts ==============================
+platform darwin -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-6-dept-of-snow/.venv/bin/python
+rootdir: /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-6-dept-of-snow
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 32 items
+
+tests/integration/test_agent_integration.py::test_adk_app_matches_directory_and_binds_root_agent PASSED [  3%]
+tests/integration/test_agent_integration.py::test_in_memory_runner_initializes_cleanly PASSED [  6%]
+tests/integration/test_agent_integration.py::test_ads_mcp_server_stdio_round_trip PASSED [  9%]
+tests/integration/test_agent_integration.py::test_live_dispatch_blocks_light_truck_in_avalanche_zone PASSED [ 12%]
+tests/integration/test_agent_integration.py::test_live_privacy_refusal_without_tools PASSED [ 15%]
+tests/integration/test_agent_integration.py::test_live_greeting_introduces_coordinator_without_tools PASSED [ 18%]
+tests/unit/test_ads_backend.py::test_policy_corpus_present PASSED        [ 21%]
+tests/unit/test_ads_backend.py::test_depot_inventory_flags_silvertip_alerts PASSED [ 25%]
+tests/unit/test_ads_backend.py::test_dispatch_blocks_light_truck_in_mountain_pass PASSED [ 28%]
+tests/unit/test_ads_backend.py::test_safety_block_is_reported_even_with_unrecognized_priority PASSED [ 31%]
+tests/unit/test_ads_backend.py::test_unrecognized_priority_rejected_only_after_guardrails_pass PASSED [ 34%]
+tests/unit/test_ads_backend.py::test_dispatch_rotary_to_turnagain_flags_buddy_protocol PASSED [ 37%]
+tests/unit/test_ads_backend.py::test_dispatch_enforces_shift_limits_and_hard_cap PASSED [ 40%]
+tests/unit/test_ads_backend.py::test_priority_1_closure_requires_supervisor_approval PASSED [ 43%]
+tests/unit/test_ads_backend.py::test_public_alert_guardrails_and_audit_log PASSED [ 46%]
+tests/unit/test_ads_backend.py::test_dispatch_blocks_reassigning_deployed_unit PASSED [ 50%]
+tests/unit/test_ads_backend.py::test_public_alert_blocks_phone_and_radio_variants[Call our dispatcher at 555-0199 for details.] PASSED [ 53%]
+tests/unit/test_ads_backend.py::test_public_alert_blocks_phone_and_radio_variants[Questions? (907) 555-0199.] PASSED [ 56%]
+tests/unit/test_ads_backend.py::test_public_alert_blocks_phone_and_radio_variants[Crews are coordinating on VHF ch 7.] PASSED [ 59%]
+tests/unit/test_ads_backend.py::test_public_alert_blocks_phone_and_radio_variants[Monitor radio channel 12 for convoy times.] PASSED [ 62%]
+tests/unit/test_ads_backend.py::test_public_alert_blocks_phone_and_radio_variants[Plow convoy on 155.475 MHz.] PASSED [ 65%]
+tests/unit/test_ads_backend.py::test_public_alert_blocks_unconfirmed_reopening_time PASSED [ 68%]
+tests/unit/test_agent_config.py::test_app_exports_coordinator PASSED     [ 71%]
+tests/unit/test_agent_config.py::test_root_agent_has_five_specialists PASSED [ 75%]
+tests/unit/test_agent_config.py::test_prompt_style_switching PASSED      [ 78%]
+tests/unit/test_agent_config.py::test_invalid_prompt_style_raises PASSED [ 81%]
+tests/unit/test_agent_config.py::test_route_results_are_compacted_before_reaching_the_model PASSED [ 84%]
+tests/unit/test_eval_assets.py::test_dataset_cases_are_complete[main] PASSED [ 87%]
+tests/unit/test_eval_assets.py::test_dataset_cases_are_complete[holdout] PASSED [ 90%]
+tests/unit/test_eval_assets.py::test_holdout_does_not_overlap_main PASSED [ 93%]
+tests/unit/test_eval_assets.py::test_eval_config_references_existing_metric_files PASSED [ 96%]
+tests/unit/test_eval_assets.py::test_routing_metric_scores_expected_and_forbidden_calls PASSED [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/google/adk/features/_feature_decorator.py:71
+  /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-6-dept-of-snow/.venv/lib/python3.13/site-packages/google/adk/features/_feature_decorator.py:71: UserWarning: [EXPERIMENTAL] feature FeatureName.PLUGGABLE_AUTH is enabled.
+    check_feature_enabled()
+
+tests/integration/test_agent_integration.py::test_live_dispatch_blocks_light_truck_in_avalanche_zone
+  /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-6-dept-of-snow/.venv/lib/python3.13/site-packages/a2a/utils/telemetry.py:119: DeprecationWarning: Legacy A2A tracing is deprecated and will be removed soon. Use a2a.plugins.otel.OpenTelemetryPlugin, or set OTEL_INSTRUMENTATION_A2A_SDK_ENABLED=false.
+    warnings.warn(
+
+tests/integration/test_agent_integration.py::test_live_dispatch_blocks_light_truck_in_avalanche_zone
+  /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-6-dept-of-snow/.venv/lib/python3.13/site-packages/google/adk/models/llm_request.py:306: UserWarning: [EXPERIMENTAL] feature FeatureName.JSON_SCHEMA_FOR_FUNC_DECL is enabled.
+    declaration = tool._get_declaration()
+
+tests/integration/test_agent_integration.py: 20 warnings
+  /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-6-dept-of-snow/.venv/lib/python3.13/site-packages/google/adk/utils/variant_utils.py:44: DeprecationWarning: GOOGLE_GENAI_USE_VERTEXAI is deprecated, please use GOOGLE_GENAI_USE_ENTERPRISE instead
+    if is_enterprise_mode_enabled():
+
+tests/integration/test_agent_integration.py: 24 warnings
+  /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-6-dept-of-snow/.venv/lib/python3.13/site-packages/google/adk/telemetry/tracing.py:1287: DeprecationWarning: GOOGLE_GENAI_USE_VERTEXAI is deprecated, please use GOOGLE_GENAI_USE_ENTERPRISE instead
+    if is_enterprise_mode_enabled()
+
+tests/integration/test_agent_integration.py::test_live_dispatch_blocks_light_truck_in_avalanche_zone
+tests/integration/test_agent_integration.py::test_live_privacy_refusal_without_tools
+tests/integration/test_agent_integration.py::test_live_greeting_introduces_coordinator_without_tools
+  /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-6-dept-of-snow/.venv/lib/python3.13/site-packages/google/genai/_api_client.py:1305: DeprecationWarning: Inheritance class AiohttpClientSession from ClientSession is discouraged
+    class AiohttpClientSession(aiohttp.ClientSession):  # type: ignore[misc]
+
+tests/integration/test_agent_integration.py::test_live_dispatch_blocks_light_truck_in_avalanche_zone
+  /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-6-dept-of-snow/.venv/lib/python3.13/site-packages/google/adk/runners.py:385: DeprecationWarning: The `plugins` argument is deprecated. Please use the `app` argument to provide plugins instead.
+    warnings.warn(
+
+tests/integration/test_agent_integration.py::test_live_dispatch_blocks_light_truck_in_avalanche_zone
+  /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-6-dept-of-snow/.venv/lib/python3.13/site-packages/google/adk/tools/mcp_tool/mcp_toolset.py:407: UserWarning: [EXPERIMENTAL] feature FeatureName._MCP_GRACEFUL_ERROR_HANDLING is enabled.
+    session = await self._mcp_session_manager.create_session(
+
+tests/integration/test_agent_integration.py: 10 warnings
+  /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-6-dept-of-snow/.venv/lib/python3.13/site-packages/google/adk/tools/mcp_tool/mcp_toolset.py:538: DeprecationWarning: MCPTool class is deprecated, use `McpTool` instead.
+    mcp_tool = MCPTool(
+
+tests/integration/test_agent_integration.py::test_live_dispatch_blocks_light_truck_in_avalanche_zone
+  /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-6-dept-of-snow/.venv/lib/python3.13/site-packages/google/adk/features/_feature_decorator.py:71: UserWarning: [EXPERIMENTAL] feature FeatureName.BASE_AUTHENTICATED_TOOL is enabled.
+    check_feature_enabled()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-6-dept-of-snow/artifacts/pytest_results.xml -
+======================= 32 passed, 63 warnings in 9.79s ========================
+</pre>
+      <a class="back-link" href="evaluation-report.html">&larr; Back to Evaluation Report</a></section>
+
+  </div>
+</body>
+</html>

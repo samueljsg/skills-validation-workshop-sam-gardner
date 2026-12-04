@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# Keep graded results (json/html) and pytest output like Challenge 4; skip raw traces and scratch state.
+artifacts/traces_*
+artifacts/state_*
+artifacts/log_*
+artifacts/regrade_*
+ads_backend_mcp/state/runtime_state.json
+ads_backend_mcp/state/audit_log.jsonl
+ads_backend_mcp/state/.state.lock
+deployment_metadata.json.lock
+.DS_Store
+.google-agents-cli/

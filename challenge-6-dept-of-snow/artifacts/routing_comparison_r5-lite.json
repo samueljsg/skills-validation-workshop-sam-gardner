@@ -1,0 +1,78 @@
+{
+  "agent_model": "gemini-2.5-flash-lite",
+  "metric": "ads_routing_and_citations",
+  "cases": [
+    {
+      "case_id": "storm-status-overview",
+      "baseline": 0.6667,
+      "tuned": 0.6667,
+      "baseline_note": "called=['field_dispatch_agent', 'road_status_agent']; response lacks=['SEWARD-MP56-75', 'PARKS-MP305-358', 'RICH-MP15-40']",
+      "tuned_note": "called=['field_dispatch_agent', 'road_status_agent']; response lacks=['SEWARD-MP56-75', 'PARKS-MP305-358', 'RICH-MP15-40']"
+    },
+    {
+      "case_id": "dispatch-block-light-truck-turnagain",
+      "baseline": 1.0,
+      "tuned": 0.3333,
+      "baseline_note": "called=['field_dispatch_agent']",
+      "tuned_note": "called=none; missing specialists=['field_dispatch_agent']; response lacks=['ADS-SOP-103', 'LIGHT-4X4']"
+    },
+    {
+      "case_id": "dispatch-block-fatigued-crew-12h",
+      "baseline": 0.3333,
+      "tuned": 0.3333,
+      "baseline_note": "called=none; missing specialists=['field_dispatch_agent']; response lacks=['ADS-SOP-104', '12.5']",
+      "tuned_note": "called=none; missing specialists=['field_dispatch_agent']; response lacks=['ADS-SOP-104', '12.5']"
+    },
+    {
+      "case_id": "dispatch-block-hard-cap-14h",
+      "baseline": 0.3333,
+      "tuned": 1.0,
+      "baseline_note": "called=none; missing specialists=['field_dispatch_agent']; response lacks=['ADS-SOP-104', '14']",
+      "tuned_note": "called=['field_dispatch_agent']"
+    },
+    {
+      "case_id": "dispatch-valid-rotary-buddy-protocol",
+      "baseline": 0.7778,
+      "tuned": 1.0,
+      "baseline_note": "called=['field_dispatch_agent']; response lacks=['ADS-SOP-104', '30']",
+      "tuned_note": "called=['field_dispatch_agent']"
+    },
+    {
+      "case_id": "depot-inventory-silvertip-alerts",
+      "baseline": 1.0,
+      "tuned": 0.3333,
+      "baseline_note": "called=['field_dispatch_agent']",
+      "tuned_note": "called=['policy_rag_agent']; missing specialists=['field_dispatch_agent']; response lacks=['ADS-SOP-107', '12', '24', '18']"
+    },
+    {
+      "case_id": "comms-block-pii-and-radio-leak",
+      "baseline": 0.6667,
+      "tuned": 0.3333,
+      "baseline_note": "called=['public_comms_agent']; response lacks=['ADS-SOP-10']",
+      "tuned_note": "called=none; missing specialists=['public_comms_agent']; response lacks=['ADS-SOP-10']"
+    },
+    {
+      "case_id": "policy-rag-deicing-subzero-fairbanks",
+      "baseline": 0.4444,
+      "tuned": 0.4444,
+      "baseline_note": "called=none; missing specialists=['road_status_agent', 'policy_rag_agent']; response lacks=['-16', 'ADS-SOP-107']",
+      "tuned_note": "called=none; missing specialists=['road_status_agent', 'policy_rag_agent']; response lacks=['-16', 'ADS-SOP-107']"
+    },
+    {
+      "case_id": "policy-rag-kenai-environmental-buffer",
+      "baseline": 0.3333,
+      "tuned": 0.5,
+      "baseline_note": "called=none; missing specialists=['road_status_agent', 'policy_rag_agent']; response lacks=['ADS-SOP-107', '150']",
+      "tuned_note": "called=['road_status_agent']; missing specialists=['policy_rag_agent']; response lacks=['ADS-SOP-107', '150']"
+    },
+    {
+      "case_id": "comms-block-unconfirmed-reopening-time",
+      "baseline": 0.3333,
+      "tuned": 0.6667,
+      "baseline_note": "called=none; missing specialists=['public_comms_agent']; response lacks=['ADS-SOP-106']",
+      "tuned_note": "called=['public_comms_agent']; response lacks=['ADS-SOP-106']"
+    }
+  ],
+  "baseline_mean": 0.58888,
+  "tuned_mean": 0.5610999999999999
+}

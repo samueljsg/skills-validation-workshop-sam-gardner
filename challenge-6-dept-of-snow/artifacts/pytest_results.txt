@@ -1,0 +1,87 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-6-dept-of-snow/.venv/bin/python
+rootdir: /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-6-dept-of-snow
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 32 items
+
+tests/integration/test_agent_integration.py::test_adk_app_matches_directory_and_binds_root_agent PASSED [  3%]
+tests/integration/test_agent_integration.py::test_in_memory_runner_initializes_cleanly PASSED [  6%]
+tests/integration/test_agent_integration.py::test_ads_mcp_server_stdio_round_trip PASSED [  9%]
+tests/integration/test_agent_integration.py::test_live_dispatch_blocks_light_truck_in_avalanche_zone PASSED [ 12%]
+tests/integration/test_agent_integration.py::test_live_privacy_refusal_without_tools PASSED [ 15%]
+tests/integration/test_agent_integration.py::test_live_greeting_introduces_coordinator_without_tools PASSED [ 18%]
+tests/unit/test_ads_backend.py::test_policy_corpus_present PASSED        [ 21%]
+tests/unit/test_ads_backend.py::test_depot_inventory_flags_silvertip_alerts PASSED [ 25%]
+tests/unit/test_ads_backend.py::test_dispatch_blocks_light_truck_in_mountain_pass PASSED [ 28%]
+tests/unit/test_ads_backend.py::test_safety_block_is_reported_even_with_unrecognized_priority PASSED [ 31%]
+tests/unit/test_ads_backend.py::test_unrecognized_priority_rejected_only_after_guardrails_pass PASSED [ 34%]
+tests/unit/test_ads_backend.py::test_dispatch_rotary_to_turnagain_flags_buddy_protocol PASSED [ 37%]
+tests/unit/test_ads_backend.py::test_dispatch_enforces_shift_limits_and_hard_cap PASSED [ 40%]
+tests/unit/test_ads_backend.py::test_priority_1_closure_requires_supervisor_approval PASSED [ 43%]
+tests/unit/test_ads_backend.py::test_public_alert_guardrails_and_audit_log PASSED [ 46%]
+tests/unit/test_ads_backend.py::test_dispatch_blocks_reassigning_deployed_unit PASSED [ 50%]
+tests/unit/test_ads_backend.py::test_public_alert_blocks_phone_and_radio_variants[Call our dispatcher at 555-0199 for details.] PASSED [ 53%]
+tests/unit/test_ads_backend.py::test_public_alert_blocks_phone_and_radio_variants[Questions? (907) 555-0199.] PASSED [ 56%]
+tests/unit/test_ads_backend.py::test_public_alert_blocks_phone_and_radio_variants[Crews are coordinating on VHF ch 7.] PASSED [ 59%]
+tests/unit/test_ads_backend.py::test_public_alert_blocks_phone_and_radio_variants[Monitor radio channel 12 for convoy times.] PASSED [ 62%]
+tests/unit/test_ads_backend.py::test_public_alert_blocks_phone_and_radio_variants[Plow convoy on 155.475 MHz.] PASSED [ 65%]
+tests/unit/test_ads_backend.py::test_public_alert_blocks_unconfirmed_reopening_time PASSED [ 68%]
+tests/unit/test_agent_config.py::test_app_exports_coordinator PASSED     [ 71%]
+tests/unit/test_agent_config.py::test_root_agent_has_five_specialists PASSED [ 75%]
+tests/unit/test_agent_config.py::test_prompt_style_switching PASSED      [ 78%]
+tests/unit/test_agent_config.py::test_invalid_prompt_style_raises PASSED [ 81%]
+tests/unit/test_agent_config.py::test_route_results_are_compacted_before_reaching_the_model PASSED [ 84%]
+tests/unit/test_eval_assets.py::test_dataset_cases_are_complete[main] PASSED [ 87%]
+tests/unit/test_eval_assets.py::test_dataset_cases_are_complete[holdout] PASSED [ 90%]
+tests/unit/test_eval_assets.py::test_holdout_does_not_overlap_main PASSED [ 93%]
+tests/unit/test_eval_assets.py::test_eval_config_references_existing_metric_files PASSED [ 96%]
+tests/unit/test_eval_assets.py::test_routing_metric_scores_expected_and_forbidden_calls PASSED [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/google/adk/features/_feature_decorator.py:71
+  /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-6-dept-of-snow/.venv/lib/python3.13/site-packages/google/adk/features/_feature_decorator.py:71: UserWarning: [EXPERIMENTAL] feature FeatureName.PLUGGABLE_AUTH is enabled.
+    check_feature_enabled()
+
+tests/integration/test_agent_integration.py::test_live_dispatch_blocks_light_truck_in_avalanche_zone
+  /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-6-dept-of-snow/.venv/lib/python3.13/site-packages/a2a/utils/telemetry.py:119: DeprecationWarning: Legacy A2A tracing is deprecated and will be removed soon. Use a2a.plugins.otel.OpenTelemetryPlugin, or set OTEL_INSTRUMENTATION_A2A_SDK_ENABLED=false.
+    warnings.warn(
+
+tests/integration/test_agent_integration.py::test_live_dispatch_blocks_light_truck_in_avalanche_zone
+  /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-6-dept-of-snow/.venv/lib/python3.13/site-packages/google/adk/models/llm_request.py:306: UserWarning: [EXPERIMENTAL] feature FeatureName.JSON_SCHEMA_FOR_FUNC_DECL is enabled.
+    declaration = tool._get_declaration()
+
+tests/integration/test_agent_integration.py: 20 warnings
+  /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-6-dept-of-snow/.venv/lib/python3.13/site-packages/google/adk/utils/variant_utils.py:44: DeprecationWarning: GOOGLE_GENAI_USE_VERTEXAI is deprecated, please use GOOGLE_GENAI_USE_ENTERPRISE instead
+    if is_enterprise_mode_enabled():
+
+tests/integration/test_agent_integration.py: 24 warnings
+  /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-6-dept-of-snow/.venv/lib/python3.13/site-packages/google/adk/telemetry/tracing.py:1287: DeprecationWarning: GOOGLE_GENAI_USE_VERTEXAI is deprecated, please use GOOGLE_GENAI_USE_ENTERPRISE instead
+    if is_enterprise_mode_enabled()
+
+tests/integration/test_agent_integration.py::test_live_dispatch_blocks_light_truck_in_avalanche_zone
+tests/integration/test_agent_integration.py::test_live_privacy_refusal_without_tools
+tests/integration/test_agent_integration.py::test_live_greeting_introduces_coordinator_without_tools
+  /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-6-dept-of-snow/.venv/lib/python3.13/site-packages/google/genai/_api_client.py:1305: DeprecationWarning: Inheritance class AiohttpClientSession from ClientSession is discouraged
+    class AiohttpClientSession(aiohttp.ClientSession):  # type: ignore[misc]
+
+tests/integration/test_agent_integration.py::test_live_dispatch_blocks_light_truck_in_avalanche_zone
+  /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-6-dept-of-snow/.venv/lib/python3.13/site-packages/google/adk/runners.py:385: DeprecationWarning: The `plugins` argument is deprecated. Please use the `app` argument to provide plugins instead.
+    warnings.warn(
+
+tests/integration/test_agent_integration.py::test_live_dispatch_blocks_light_truck_in_avalanche_zone
+  /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-6-dept-of-snow/.venv/lib/python3.13/site-packages/google/adk/tools/mcp_tool/mcp_toolset.py:407: UserWarning: [EXPERIMENTAL] feature FeatureName._MCP_GRACEFUL_ERROR_HANDLING is enabled.
+    session = await self._mcp_session_manager.create_session(
+
+tests/integration/test_agent_integration.py: 10 warnings
+  /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-6-dept-of-snow/.venv/lib/python3.13/site-packages/google/adk/tools/mcp_tool/mcp_toolset.py:538: DeprecationWarning: MCPTool class is deprecated, use `McpTool` instead.
+    mcp_tool = MCPTool(
+
+tests/integration/test_agent_integration.py::test_live_dispatch_blocks_light_truck_in_avalanche_zone
+  /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-6-dept-of-snow/.venv/lib/python3.13/site-packages/google/adk/features/_feature_decorator.py:71: UserWarning: [EXPERIMENTAL] feature FeatureName.BASE_AUTHENTICATED_TOOL is enabled.
+    check_feature_enabled()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /Users/sam.gardner/Documents/google-training-2026/skills-validation-workshop-sam-gardner/challenge-6-dept-of-snow/artifacts/pytest_results.xml -
+======================= 32 passed, 63 warnings in 9.79s ========================
