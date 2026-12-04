@@ -74,5 +74,8 @@ agents-cli playground
 ### 3. Google Cloud Console — Agent Registered in Gemini Enterprise
 ![Cloud Console Gemini Enterprise Registered Agent](docs/console-gemini-enterprise-registered-agent.jpg)
 
-### 4. Gemini Enterprise Workspace — Live Search-Grounded Response
+### 4. Gemini Enterprise Workspace — Gardner Smart Home Assistant Selected
+![Gemini Enterprise Agent Landing](docs/gemini-enterprise-agent-landing.png)
+
+### 5. Gemini Enterprise Workspace — Live Custom-Agent & Search-Grounded Response
 ![Gemini Enterprise Workspace Chat](docs/gemini-enterprise-workspace-chat.jpg)
